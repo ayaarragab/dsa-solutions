@@ -96,39 +96,47 @@ class Array:
     def __repr__(self):
         return str([n for n in self.memory if n is not None])
 
+    def index_transposition(self, value):
+        if value == self.memory[0]:
+            return 0
+        pos = None
+        for idx in range(0, self.size):
+            if self.memory[idx] == value:
+                pos = idx
+                break
+        if pos is None:
+            return -1
+        temp = self.memory[pos - 1]
+        self.memory[pos - 1] = self.memory[pos]
+        self.memory[pos] = temp
+        return pos - 1
+
 """
 Testing
 """
+def test_index_transposition():
 
-def test_pop():
     array = Array(0)
     array.append(10)
     array.append(20)
     array.append(30)
     array.append(40)
+    array.append(50)
     print(array)
-    # 10, 20, 30, 40,
+    # 10, 20, 30, 40, 50,
 
-    print(array.pop(0))  # 10
-    print(array)
-    # 20, 30, 40,
+    print(array.index_transposition(10))
+    print(array)    # 0
+    # 10, 20, 30, 40, 50,
 
-    print(array.pop(2))  # 40
-    print(array)
-    # 20, 30,
-    array.append(60)
-    array.append(70)
-    array.append(80)
+    print(array.index_transposition(50))
+    print(array)    # 3
+    # 10, 20, 30, 50, 40,
 
-    print(array.pop(-1))  # 80
-    print(array)
-    # 20, 30, 60, 70,
+    print(array.index_transposition(50))
+    print(array)    # 2
+    # 10, 20, 50, 30, 40,
 
-    print(array.pop(-4))  # 20
-    print(array)
-    # 30, 60, 70,
-    # pop index out of range
-    array.pop(-4)
-    array.pop(3)
+    print(array.index_transposition(60))    # -1
 
-test_pop()
+test_index_transposition()
