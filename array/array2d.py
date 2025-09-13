@@ -109,29 +109,37 @@ class Array:
         self.memory[pos - 1] = self.memory[pos]
         self.memory[pos] = temp
         return pos - 1
+    def __getitem__(self, index):
+        if index < 0 or index >= self.size:
+            raise IndexError("Index out of bounds")
+        return self.memory[index]
+
+    def __setitem__(self, index, value):
+        if index < 0 or index >= self.size:
+            raise IndexError("Index out of bounds")
+        self.memory[index] = value
 
 class Array2d:
     def __init__(self, rows, cols, initVal):
         self.matrix = Array(rows)
-        self.arrays = self.matrix.memory
         for i in range(rows):
-            self.arrays[i] = Array(cols)
+            self.matrix[i] = Array(cols)
             for j in range(cols):
-                self.arrays[i].memory[j] = initVal
+                self.matrix[i][j] = initVal
 
     def __repr__(self):
-        return str([ l for l in self.arrays if l is not None])
+        return str([ l for l in self.matrix if l is not None])
 
     def __getitem__(self, index):
         if isinstance(index, tuple) and len(index) == 2:
             row, col = index
-            return self.arrays[row].memory[col]
+            return self.matrix[row][col]
         raise TypeError("Index must be a tuple of two integers")
 
     def __setitem__(self, index, value):
         if isinstance(index, tuple) and len(index) == 2:
             row, col = index
-            self.arrays[row].memory[col] = value
+            self.matrix[row][col] = value
 
 matrix = Array2d(2, 2, 0)
 print(matrix[(0, 1)])
