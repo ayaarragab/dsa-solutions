@@ -109,6 +109,7 @@ class Array:
         self.memory[pos - 1] = self.memory[pos]
         self.memory[pos] = temp
         return pos - 1
+    
     def __getitem__(self, index):
         if index < 0 or index >= self.size:
             raise IndexError("Index out of bounds")

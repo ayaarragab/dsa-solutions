@@ -111,32 +111,16 @@ class Array:
         self.memory[pos] = temp
         return pos - 1
 
+    def __getitem__(self, index):
+        if index < 0 or index >= self.size:
+            raise IndexError("Index out of bounds")
+        return self.memory[index]
+
+    def __setitem__(self, index, value):
+        if index < 0 or index >= self.size:
+            raise IndexError("Index out of bounds")
+        self.memory[index] = value
+
 """
 Testing
 """
-def test_index_transposition():
-
-    array = Array(0)
-    array.append(10)
-    array.append(20)
-    array.append(30)
-    array.append(40)
-    array.append(50)
-    print(array)
-    # 10, 20, 30, 40, 50,
-
-    print(array.index_transposition(10))
-    print(array)    # 0
-    # 10, 20, 30, 40, 50,
-
-    print(array.index_transposition(50))
-    print(array)    # 3
-    # 10, 20, 30, 50, 40,
-
-    print(array.index_transposition(50))
-    print(array)    # 2
-    # 10, 20, 50, 30, 40,
-
-    print(array.index_transposition(60))    # -1
-
-test_index_transposition()
