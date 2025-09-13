@@ -75,31 +75,60 @@ class Array:
             self.memory[0] = self.memory[self.size]
             self.memory[self.size] = None
     
+    def pop(self, idx):
+        if idx < - self.size or idx > self.size - 1:
+            raise IndexError('Index out of bounds')
+        elif idx < 0 and idx >= - self.size:
+            idx = idx + self.size
+        elif idx < - self.size:
+            idx = - self.size
+        element = self.memory[idx]
+        if idx == self.size - 1:
+            self.memory[idx] = None
+            self.size -= 1
+            return element
+        self.memory[idx] = None
+        for i in range(idx, self.size):
+            self.memory[i] = self.memory[i + 1]
+        self.size -= 1
+        return element
+
     def __repr__(self):
         return str([n for n in self.memory if n is not None])
 
 """
 Testing
 """
-def test_right_rotate_steps():
+
+def test_pop():
     array = Array(0)
-    array.append(0)
-    array.append(1)
-    array.append(2)
-    array.append(3)
-    array.append(4)
+    array.append(10)
+    array.append(20)
+    array.append(30)
+    array.append(40)
     print(array)
-    # 0, 1, 2, 3, 4,
+    # 10, 20, 30, 40,
 
-    array.right_rotate_steps(3)
+    print(array.pop(0))  # 10
     print(array)
-    # 2, 3, 4, 0, 1,
-    array.right_rotate_steps(7)
-    print(array)
-    # 0, 1, 2, 3, 4,
+    # 20, 30, 40,
 
-    array.right_rotate_steps(123456789)
+    print(array.pop(2))  # 40
     print(array)
-    # 1, 2, 3, 4, 0,
+    # 20, 30,
+    array.append(60)
+    array.append(70)
+    array.append(80)
 
-test_right_rotate_steps()
+    print(array.pop(-1))  # 80
+    print(array)
+    # 20, 30, 60, 70,
+
+    print(array.pop(-4))  # 20
+    print(array)
+    # 30, 60, 70,
+    # pop index out of range
+    array.pop(-4)
+    array.pop(3)
+
+test_pop()
