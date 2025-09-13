@@ -58,13 +58,21 @@ class Array:
         for p in range(self.size - 1, -1, -1):
             print(p, p + 1)
             self.memory[p + 1] = self.memory[p]
-        print(self.memory[self.size])
         self.memory[0] = self.memory[self.size]
         self.memory[self.size] = None
+
+    def left_rotate(self):
+        first_element = self.memory[0]
+        for i in range(1, self.size):
+            self.memory[i - 1] = self.memory[i]
+        self.memory[self.size - 1] = first_element
 
     def __repr__(self):
         return str([n for n in self.memory if n is not None])
 
+"""
+Testing
+"""
 def test_insert():
     array = Array(0)
     array.append(1)
@@ -114,4 +122,25 @@ def test_right_rotate():
     print(array)
     # 3, 4, 0, 1, 2,
 
-test_right_rotate()
+def test_left_rotate():
+    array = Array(0)
+
+    array.right_rotate()
+    print(array)
+
+    array = Array(0)
+    array.append(0)
+    array.append(1)
+    array.append(2)
+    array.append(3)
+    array.append(4)
+
+    array.left_rotate()
+    print(array)
+    # 1, 2, 3, 4, 0,
+
+    array.left_rotate()
+    print(array)
+    # 2, 3, 4, 0, 1,
+
+test_left_rotate()
