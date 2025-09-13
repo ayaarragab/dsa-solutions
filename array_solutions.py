@@ -67,80 +67,39 @@ class Array:
             self.memory[i - 1] = self.memory[i]
         self.memory[self.size - 1] = first_element
 
+    def right_rotate_steps(self, times):
+        n_turns = times % self.size
+        for _ in range(n_turns):
+            for idx in range(self.size - 1, -1, -1):
+                self.memory[idx + 1] = self.memory[idx]
+            self.memory[0] = self.memory[self.size]
+            self.memory[self.size] = None
+    
     def __repr__(self):
         return str([n for n in self.memory if n is not None])
 
 """
 Testing
 """
-def test_insert():
-    array = Array(0)
-    array.append(1)
-    array.append(2)
-    array.append(3)
-    array.append(4)
-    # 1, 2, 3, 4
-    array.insert(-1, -10)
-    print(array)  # 1, 2, 3, -10, 4,
-
-    array.insert(-2, -20)
-    print(array)  # 1, 2, 3, -20, -10, 4,
-
-    array.insert(-3, -30)
-    print(array)  # 1, 2, 3, -30, -20, -10, 4,
-
-    array.insert(-4, -40)
-    print(array)  # 1, 2, 3, -40, -30, -20, -10, 4,
-
-    array.insert(-5, -50)
-    print(array)  # 1, 2, 3, -50, -40, -30, -20, -10, 4,
-
-    array.insert(8, 80)
-    print(array)  # 1, 2, 3, -50, -40, -30, -20, -10, 80, 4,
-
-    array.insert(20, 90)
-    print(array)  # 1, 2, 3, -50, -40, -30, -20, -10, 80, 4, 90,
-
-def test_right_rotate():
-    array = Array(0)
-
-    array.right_rotate()
-    print(array)
-
+def test_right_rotate_steps():
     array = Array(0)
     array.append(0)
     array.append(1)
     array.append(2)
     array.append(3)
     array.append(4)
-    print("before", array)
-    array.right_rotate()
-    print("after", array)
-    # 4, 0, 1, 2, 3,
-
-    array.right_rotate()
     print(array)
-    # 3, 4, 0, 1, 2,
+    # 0, 1, 2, 3, 4,
 
-def test_left_rotate():
-    array = Array(0)
-
-    array.right_rotate()
+    array.right_rotate_steps(3)
     print(array)
+    # 2, 3, 4, 0, 1,
+    array.right_rotate_steps(7)
+    print(array)
+    # 0, 1, 2, 3, 4,
 
-    array = Array(0)
-    array.append(0)
-    array.append(1)
-    array.append(2)
-    array.append(3)
-    array.append(4)
-
-    array.left_rotate()
+    array.right_rotate_steps(123456789)
     print(array)
     # 1, 2, 3, 4, 0,
 
-    array.left_rotate()
-    print(array)
-    # 2, 3, 4, 0, 1,
-
-test_left_rotate()
+test_right_rotate_steps()
