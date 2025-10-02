@@ -167,26 +167,29 @@ class LinkedList:
         if self.length <= 1:
             return
         prev, one, two = None, self.head, self.head.next
-
-        while two:
-            ref_next = two.next
-            one.next = ref_next
+        isOdd = self.length % 2 != 0
+        steps = self.length - 1 if isOdd else self.length
+        i = 0
+        while i < steps:
+            save_next = two.next
+            one.next = save_next
             two.next = one
+            if i == 0:
+                self.head = two
             if prev:
                 prev.next = two
-            else:
-                self.head = two
-            if one == self.tail:
-                self.tail = two
-
-            if prev and prev.next:
-                prev = prev.next.next
+                if prev.next:
+                    prev = prev.next.next
             else:
                 prev = one
-            if one and one.next:
-                one = one.next.next
-            if two and two.next:
-                two = two.next.next
+            if one:
+                one = one.next
+            two = None if not one else one.next
+            i += 2
+        self.tail = self.head
+        while self.tail and self.tail.next:
+            self.tail = self.tail.next
+                
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
