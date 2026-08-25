@@ -19,12 +19,8 @@ class LinkedList:
 
     def add_element(self, value):
         element = Node(value)
-        if not self.head:
-            self.head = self.tail = element
-            return
-        else:
-            element.next = self.head
-            self.head = element
+        element.next = self.head
+        self.head = element
         
 
     def get_tail(self):
