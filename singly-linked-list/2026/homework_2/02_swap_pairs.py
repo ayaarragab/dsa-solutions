@@ -164,16 +164,11 @@ class LinkedList:
         self.debug_verify_data_integrity()
 
     def swap_pairs(self):
-        if self.length <= 1:
-            return
-        curr, prev = self.head.next, self.head
-        while curr and prev:
-            prev.data, curr.data = curr.data, prev.data
-            prev = curr.next
-            if curr.next and curr.next.next:
-                curr = curr.next.next
-            else:
-                curr = None
+        curr = self.head
+
+        while curr is not None and curr.next is not None:
+            curr.data, curr.next.data = curr.next.data, curr.data
+            curr = curr.next.next
         
 
 def test1():
