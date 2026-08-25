@@ -174,13 +174,8 @@ class LinkedList:
         return None
 
     def get_nth_back(self, n):  # O(n) time - O(1) memory
-        # If we know the length, we can compute its normal position
-        if self.length < n:
-            return None
-
-        # Provideits 1-based index from forward
-        return self.get_nth(self.length - n + 1)
-
+        position = self.length - n + 1
+        return self.get_nth(position)
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
