@@ -176,7 +176,22 @@ class LinkedList:
         return None
 
     def reverse(self):  # O(?) time - O?) memory
-        ...
+        if self.length <= 1:
+            return
+        prev, curr = None, self.head
+        save_old_tail = None
+        while curr:
+            save_it = curr.next
+            curr.next = prev
+            if not prev:
+                save_old_tail = self.tail
+                self.tail = curr
+                
+            prev = curr
+            curr = save_it
+            if curr == save_old_tail:
+                self.head = curr
+
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
@@ -218,7 +233,6 @@ def test3():
     repr_after = list(reversed(lst.debug_str_address()))
 
     #lst.debug_print_existing_nodes()
-
     assert repr_before == repr_after, f'Mismatch between expected=\n[{repr_after}] and result=\n[{repr_before}] in {func_name}'
     print('PASSED\n')
 
