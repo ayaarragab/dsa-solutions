@@ -150,7 +150,7 @@ class LinkedList:
 
         self.debug_verify_data_integrity()
 
-    def delete_front(self):  # O(?) time - O(?) memory
+    def delete_front(self):  # O(1) time - O(1) memory
         if not self.head:
             return
         if self.length == 1:
