@@ -186,7 +186,7 @@ class LinkedList:
         if is_tail:
             self.tail = node
 
-    def delete_node_with_key(self, value):
+    def delete_node_with_key(self, value): # Time: O(n) Space: O(1)
         prev, curr = None, self.head
         if not self.head:
             return
