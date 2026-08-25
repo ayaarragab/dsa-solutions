@@ -139,33 +139,14 @@ class LinkedList:
     ##############################################
 
     def is_identical_data(self, other):  # O(n) time - O(1) memory
-        if not self.head and not other:
-           return True
-
-        temp1, temp2 = self.head, other.head
-        temp1_ended, temp2_ended = False, False
-
-        while temp1 or temp2:
-            if temp1:
-                temp1 = temp1.next
-            else:
-                temp1_ended = True
-
-            if temp2:
-                temp2 = temp2.next
-            else:
-                temp2_ended = True
-
-        if (not temp1_ended and temp2_ended) or (temp1_ended and not temp2_ended):
-            return False
-
         curr1, curr2 = self.head, other.head
-        while curr1:
+
+        while curr1 and curr2:
             if curr1.data != curr2.data:
                 return False
-            curr2 = curr2.next
-            curr1 = curr1.next
-        return True
+            curr1, curr2 = curr1.next, curr2.next
+
+        return curr2 == curr1
             
     
        
