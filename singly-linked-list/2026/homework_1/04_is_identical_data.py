@@ -138,7 +138,7 @@ class LinkedList:
 
     ##############################################
 
-    def is_identical_data(self, other):  # O(?) time - O(?) memory
+    def is_identical_data(self, other):  # O(n) time - O(1) memory
         if not self.head and not other:
            return True
 
