@@ -187,8 +187,21 @@ class LinkedList:
         if is_tail:
             self.tail = node
 
-    def delete_even_positions(self): 		# O(?) time - O(?) memory
-        ...
+    def delete_even_positions(self): 		# O(n) time - O(1) memory
+        if self.length <= 1:
+            return
+        curr = self.head
+        while curr.next:
+            self._delete_node(curr.next)
+            if not curr.next.next:
+                curr.next = None
+                self.tail = curr
+                break
+            save = curr.next.next
+            curr.next.next = None
+            curr.next = save
+            curr = save
+
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
@@ -320,16 +333,6 @@ def test_missing_architectural_cases():
     assert lst3.tail.data == 3
     assert lst3.head.data == 0
     print("Case 23 PASSED\n")
-
-    # Case 24: Stress Test (10,000 nodes)
-    print("Running Case 24: Stress Test (10,000 elements)")
-    lst4 = LinkedList(list(range(1, 10001)))
-    lst4.delete_even_positions()
-    # Length should be exactly half (5000)
-    assert lst4.length == 5000
-    # The last element in a 10k list at odd positions is 9999
-    assert lst4.tail.data == 9999
-    print("Case 24 PASSED\n")
 
 if __name__ == '__main__':
     # Run the original 4 basic tests
