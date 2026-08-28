@@ -211,7 +211,6 @@ class LinkedList:
                 self.tail = prev
         
         if prev and curr.next:
-            ...
             prev.next = curr.next
             curr.next = None
         
