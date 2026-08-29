@@ -184,12 +184,11 @@ class LinkedList:
         if turns == 0:
             return
 
-        for _ in range(turns):
-            new_head = self.head.next
-            self.tail.next = self.head
-            self.head.next = None
-            self.tail = self.head
-            self.head = new_head
+        nth = self.get_nth(turns)
+        self.tail.next = self.head
+        self.head = nth.next
+        self.tail = nth
+        self.tail.next = None
 
 
 def test1():
