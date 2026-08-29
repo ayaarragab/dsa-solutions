@@ -176,28 +176,51 @@ class LinkedList:
         if is_tail:
             self.tail = node
 
-    def remove_duplicates_from_not_sorted(self):  # O(n) time - O(n) memory
+    # def remove_duplicates_from_not_sorted(self):  # O(n) time - O(n) memory
+    #     if self.length <= 1:
+    #         return
+    #     data = set()
+    #     data.add(self.head.data)
+    #     prev, curr = self.head, self.head.next
+
+    #     while curr:
+    #         if curr.data in data:
+    #             self._delete_node(curr)
+    #             save = curr.next
+    #             prev.next = save
+    #             curr.next = None
+    #             if curr == self.tail:
+    #                 self.tail = prev
+    #                 break
+    #             curr = save
+    #             continue
+    #         else:
+    #             data.add(curr.data)
+    #         prev = curr
+    #         curr = curr.next
+
+    def remove_duplicates_from_not_sorted(self):  # O(n^2) time - O(1) memory
         if self.length <= 1:
             return
-        data = set()
-        data.add(self.head.data)
-        prev, curr = self.head, self.head.next
+        node = self.head
 
-        while curr:
-            if curr.data in data:
-                self._delete_node(curr)
-                save = curr.next
-                prev.next = save
-                curr.next = None
-                if curr == self.tail:
-                    self.tail = prev
-                    break
-                curr = save
-                continue
-            else:
-                data.add(curr.data)
-            prev = curr
-            curr = curr.next
+        while node:
+            prev, curr = None, self.head
+            while curr:
+                if curr.data == node.data and node != curr:
+                    self._delete_node(curr)
+                    save = curr.next
+                    prev.next = save
+                    curr.next = None
+                    if curr == self.tail:
+                        self.tail = prev
+                        break
+                    curr = save
+                    continue
+                prev = curr
+                curr = curr.next
+            node = node.next
+
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
