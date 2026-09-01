@@ -164,7 +164,7 @@ class LinkedList:
 
         self.debug_verify_data_integrity()
 
-    def insert_alternate(self, another_lst):  # O(?) time - O(?) memory
+    def insert_alternate(self, another_lst):  # O(n) time - O(1) memory
         if not self.length and not another_lst.length:
             return
 
