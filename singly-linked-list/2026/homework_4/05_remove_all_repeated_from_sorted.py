@@ -206,7 +206,7 @@ class LinkedList:
             self._delete_node(curr)
             curr = curr.next
     
-    def delete_all_repeated_from_sorted(self):  # O(?) time - O(?) memory
+    def delete_all_repeated_from_sorted(self):  # O(n^2) time - O(1) memory
         if self.length <= 1:
             return
         curr = self.head
