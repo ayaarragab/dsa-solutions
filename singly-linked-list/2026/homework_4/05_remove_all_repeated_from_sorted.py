@@ -206,45 +206,33 @@ class LinkedList:
             self._delete_node(curr)
             curr = curr.next
     
-    def delete_all_repeated_from_sorted(self):  # O(n^2) time - O(1) memory
+    def delete_all_repeated_from_sorted(self):  # O(n) time - O(1) memory
         if self.length <= 1:
             return
-        curr = self.head
+        prev, curr = None, self.head
         while curr:
             data = curr.data
             temp = curr
             while temp and temp.data == data:
                 temp = temp.next
             if curr.next != temp:
-                if curr == self.head and temp and temp == self.tail:
-                    self.delete_nodes_from_start_to_end(curr, temp)
-                    self.head = self.tail = temp
-                    break
-                if curr == self.head and not temp:
-                    self.delete_nodes_from_start_to_end(curr, None)
-                    self.head = self.tail = None
-                    break
-                if curr != self.head and not temp:
-                    self.delete_nodes_from_start_to_end(curr, None)
-                    curr2 = self.head
-                    while curr2.next != curr:
-                        curr2 = curr2.next
-                    self.tail = curr2
-                    curr2.next = None
-                    break
-                if curr != self.head and temp:
-                    self.delete_nodes_from_start_to_end(curr, temp)
-                    curr2 = self.head
-                    while curr2.next != curr:
-                        curr2 = curr2.next
-                    curr2.next = temp
-                    curr = temp
-                    continue
-                if curr == self.head and temp and temp != self.tail:
-                    self.delete_nodes_from_start_to_end(curr, temp)
+                self.delete_nodes_from_start_to_end(curr, temp)
+                if curr == self.head:
                     self.head = temp
+                    if temp == self.tail or not temp:
+                        self.tail = temp
+                        break
+                    curr = temp
+                    prev = None
+                    continue     
+                else:
+                    prev.next = temp   
+                    if not temp:
+                        self.tail = prev 
+                        break
                     curr = temp
                     continue
+            prev = curr
             curr = curr.next
 
 
