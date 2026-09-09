@@ -165,72 +165,35 @@ class LinkedList:
         self.debug_verify_data_integrity()
 
     def add_num(self, another_lst): # O(n) time - O(n) memory
-        print(type(another_lst))
-        l1, l2 = self.length, another_lst.length
-
-        if (not l1 and not l2) or (not l2 and l1):
+        if not another_lst.length:
             return
-        if not l1 and l2:
-            self.head = another_lst.head
+        if not self.length:
             self.tail = another_lst.tail
-            curr = self.head
-            while curr:
-                self._add_node(curr)
-                curr = curr.next
+            self.head = another_lst.head
+            self.debug_data.extend(another_lst.debug_data)
+            self.length = another_lst.length
             return
 
         curr1, curr2 = self.head, another_lst.head
-        newly_created = False
-        new_node = None
         carry = 0
-        while curr1 and curr2:
-            if newly_created:
-                self._add_node(new_node)
-                newly_created = False
-            res = curr1.data + curr2.data + carry
-            if res > 9:
-                carry = 1
-                curr1.data = res % 10
-                if not curr1.next:
-                    curr1.next = Node(0)
-                    new_node = curr1.next
-                    newly_created = True
-            else:
-                carry = 0
-                curr1.data = res
-    
-            curr1 = curr1.next
-            curr2 = curr2.next
-        if new_node:
-            self.tail = new_node
-
-        while curr1 and carry:
-            if newly_created:
-                self._add_node(new_node)
-                newly_created = False
-            res = curr1.data + carry
-            if res > 9:
-                carry = 1
-                curr1.data = res % 10
-                if not curr1.next:
-                    curr1.next = Node(0)
-                    new_node = curr1.next
-                    newly_created = True
-            else:
-                carry = 0
-                curr1.data = res
-            curr1 = curr1.next
-        if new_node:
-            self.tail = new_node
-        if curr2 and not curr1:
-            temp = self.tail
-            while curr2:
-                temp.next = Node(curr2.data)
-                self._add_node(temp.next)
-                temp = temp.next
+        while curr1 or curr2:
+            val1, val2 = 0, 0
+            if curr1:
+                val1 = curr1.data
+            if curr2:
+                val2 = curr2.data    
                 curr2 = curr2.next
-            self.tail = temp            
-
+            val1 += val2 + carry
+            carry = val1 // 10
+            val1 %= 10
+            if not curr1:
+                self.insert_end(val1)
+            else:
+                curr1.data = val1
+            if curr1:
+                curr1 = curr1.next
+        if carry:
+            self.insert_end(carry)
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
