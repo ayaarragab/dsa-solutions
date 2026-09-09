@@ -165,52 +165,33 @@ class LinkedList:
         self.debug_verify_data_integrity()
 
     def insert_alternate(self, another_lst):  # O(n) time - O(1) memory
-        if not self.length and not another_lst.length:
+        self.debug_data.extend(another_lst.debug_data)
+
+        if not another_lst.length:
             return
-
-        lst2_len = another_lst.length
-
-        if not self.length and lst2_len:
+        if not self.length:
             self.head = another_lst.head
-            if lst2_len == 1:
-                self.tail = self.head
-                self._add_node(self.head)
-                return
-            self.add_to_debug_list(self.head)
             self.tail = another_lst.tail
+            self.length = another_lst.length
             return
+        self.length += another_lst.length
 
-        if self.length and not lst2_len:
-            return
-
+        def insert_after(curr, target):
+            next_ = target.next
+            target.next = curr.next
+            curr.next = target
+            return next_
 
         curr1, curr2 = self.head, another_lst.head
 
-        while curr1.next and curr2.next:
-            save1 = curr1.next
-            save2 = curr2.next
-            curr1.next = curr2
-            curr2.next = save1
-            self._add_node(curr2)
-            curr1 = save1
-            curr2 = save2
-
-        if not curr1.next and not curr2.next:
-            curr1.next = curr2
-            self.tail = another_lst.tail
-            self._add_node(curr2)
-            return
-        if not curr2.next and curr1.next:
-            save = curr1.next
-            curr1.next = curr2
-            curr2.next = save
-            self._add_node(curr2)
-            return
-        if not curr1.next and curr2.next:
-            curr1.next = curr2
-            self.add_to_debug_list(curr2)
-            self.tail = another_lst.tail
-            return
+        while curr1 and curr2:
+            curr2 = insert_after(curr1, curr2)
+            if curr1 == self.tail:
+                self.tail = another_lst.tail
+                curr1.next.next = curr2
+                break
+            curr1 = curr1.next.next
+            
         
 
     def add_to_debug_list(self, node):
