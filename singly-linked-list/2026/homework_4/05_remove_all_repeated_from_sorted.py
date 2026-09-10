@@ -209,31 +209,25 @@ class LinkedList:
     def delete_all_repeated_from_sorted(self):  # O(n) time - O(1) memory
         if self.length <= 1:
             return
-        prev, curr = None, self.head
-        while curr:
-            data = curr.data
-            temp = curr
-            while temp and temp.data == data:
-                temp = temp.next
-            if curr.next != temp:
-                self.delete_nodes_from_start_to_end(curr, temp)
-                if curr == self.head:
-                    self.head = temp
-                    if temp == self.tail or not temp:
-                        self.tail = temp
-                        break
-                    curr = temp
-                    prev = None
-                    continue     
-                else:
-                    prev.next = temp   
-                    if not temp:
-                        self.tail = prev 
-                        break
-                    curr = temp
-                    continue
-            prev = curr
-            curr = curr.next
+        self.insert_front(self.head.data - 1)
+        self.insert_end(self.tail.data + 1)
+
+        last_removed_data = self.head.data - 1
+        prev, curr = self.head, self.head.next
+
+        while curr and curr.next:
+            if curr.data == curr.next.data:
+                last_removed_data = curr.data
+                self._delete_next_node(curr)
+            else:
+                if curr.data == last_removed_data:
+                    self._delete_next_node(prev)
+                    curr = prev
+                prev, curr = curr, curr.next
+        self.delete_front()
+        self.delete_last()
+
+
 
 
 
