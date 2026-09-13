@@ -325,10 +325,162 @@ def test5():
     assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
     print('PASSED\n')
 
+def test6():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Odd length 5)')
+    
+    lst = LinkedList([10, 20, 30, 40, 50])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = '30'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test7():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Even length 6)')
+
+    lst = LinkedList([10, 20, 30, 40, 50, 60])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = '40'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test8():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Odd length 7)')
+
+    lst = LinkedList([1, 2, 3, 4, 5, 6, 7])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = '4'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test9():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Even length 8)')
+
+    lst = LinkedList([1, 2, 3, 4, 5, 6, 7, 8])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = '5'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test10():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Negative numbers and Zero)')
+
+    lst = LinkedList([-10, -5, 0, 5, 10])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = '0'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test11():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Characters/Strings handling)')
+
+    lst = LinkedList(['a', 'b', 'c', 'd', 'e'])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = 'c'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test12():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Duplicate values)')
+
+    lst = LinkedList([7, 7, 7, 7])
+    result = str(lst.middle_value()) #[cite: 12]
+
+    lst.debug_print_existing_nodes() #[cite: 12]
+    expected = '7'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test13():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Post-Operation Integrity Check)')
+
+    lst = LinkedList([1, 2, 3])
+    _ = str(lst.middle_value()) #[cite: 12]
+    
+    lst.insert_end(4) #[cite: 12]
+    lst.debug_print_existing_nodes() #[cite: 12]
+    
+    result = str(lst)
+    expected = '1, 2, 3, 4'
+
+    assert result == expected, f'Mismatch in list state after operation in {func_name}'
+    print('PASSED\n')
+
+
+def test14():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Stress Test - 100 elements)')
+
+    lst = LinkedList(list(range(1, 101)))
+    result = str(lst.middle_value()) #[cite: 12]
+
+    expected = '51'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
+
+def test15():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name} (Stress Test - 101 elements)')
+
+    lst = LinkedList(list(range(1, 102)))
+    result = str(lst.middle_value()) #[cite: 12]
+
+    expected = '51'
+
+    assert result == expected, f'Mismatch between expected=[{expected}] and result=[{result}] in {func_name}'
+    print('PASSED\n')
+
 
 if __name__ == '__main__':
-    test1()
-    test2()
-    test3()
-    test4()
-    test5()
+    test1() #[cite: 12]
+    test2() #[cite: 12]
+    test3() #[cite: 12]
+    test4() #[cite: 12]
+    test5() #[cite: 12]
+    test6()
+    test7()
+    test8()
+    test9()
+    test10()
+    test11()
+    test12()
+    test13()
+    test14()
+    test15()
+
+    print('ALL CASES PASSED')
