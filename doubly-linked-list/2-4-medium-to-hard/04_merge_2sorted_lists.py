@@ -247,59 +247,51 @@ class LinkedList:
                 cur = cur.next
 
         self.debug_verify_data_integrity()
+    
+    def add_to_last(self, last, node, isList):
+        if not last:
+            self.head = node
+        else:
+            last.next = node
+            node.prev = last
+        if not isList:
+            node.next = None
+            self.tail = node
+        last = node
+        return last
+
+
+    def get_least_node(self, node1, node2):
+        if node1.data <= node2.data:
+            return node1, node1.next
+        else:
+            return node2, node2.next
+
+    def which_remained(self, c1, c2):
+        return c1 if c1 else c2
 
     def merge_2sorted_list(self, other):  # On+m
         if not other.head:
             return
-        if other.head and not self.head:
-            self.debug_data.extend(other.debug_data)
-            self.head = other.head
-            self.tail = other.tail
-            self.length += other.length
-            return
-        head2, tail2 = other.head, other.tail
-
-        if head2.data > self.tail.data:
-            self.debug_data.extend(other.debug_data)
-            self.tail.next = head2
-            head2.prev = self.tail
-            self.tail = tail2
-            self.length += other.length
-            return
-        if head2.data < self.head.data and tail2.data < self.tail.data:
-            self.debug_data.extend(other.debug_data)
-            tail2.next = self.head
-            self.head.prev = tail2
-            self.head = head2
-            self.length += other.length
-            return
-
-        def insert_before(curr2, curr1):
-            before_curr1 = curr1.prev
-            if before_curr1:
-                before_curr1.next = curr2
+        
+        c1, c2 = self.head, other.head
+        old_tail1 = self.tail
+        old_tail2 = other.tail
+        last = None
+        self.length += other.length
+        while c1 and c2:
+            least_node, save = self.get_least_node(c1, c2)
+            last = self.add_to_last(last, least_node, False)
+            if least_node == c1:
+                c1 = save
             else:
-                self.head = curr2
-            curr2.prev = before_curr1
-            curr2.next = curr1
-            curr1.prev = curr2
-    
-        curr1, curr2 = self.head, head2
-
-        while curr1 and curr2:
-            while curr2 and curr1.data >= curr2.data:
-                save = curr2.next
-                insert_before(curr2, curr1)
-                self._add_node(curr2)
-                curr2 = save
-            if curr1 == self.tail and curr2 and curr1.data < curr2.data:
-                self._add_node(curr2)
-                curr1.next = curr2
-                curr2.prev = curr1
-                if curr2 == tail2:
-                    self.tail = curr2
-                break
-            curr1 = curr1.next
+                c2 = save
+        last = self.add_to_last(last, self.which_remained(c1, c2), True)
+        if c2:
+            self.tail = old_tail2
+        if c1:
+            self.tail = old_tail1
+        self.debug_data.extend(other.debug_data)
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
