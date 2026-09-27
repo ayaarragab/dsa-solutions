@@ -85,6 +85,18 @@ class SparseArray:
             cnt += 1
         print()
 
+    def add(self, arr2):
+        if self.length != arr2.length:
+            return
+        cnt = 0
+        while cnt < self.length:
+            node1 = self.get_value(cnt)
+            node2 = arr2.get_value(cnt)
+            if node1 and node2:
+                node1.value += node2.value
+            elif not node1 and node2:
+                self.set_value(node2.index, node2.value)
+            cnt += 1
 
 array = SparseArray(11)
 
@@ -247,10 +259,10 @@ def driver():
 if __name__ == '__main__':
     test1()
     test2()
-    # test3()
-    # test4()
-    # test5()
-    # test6()
+    test3()
+    test4()
+    test5()
+    test6()
 
     # Must see to insure no RTE
     print('ALL CASES PASSED')
