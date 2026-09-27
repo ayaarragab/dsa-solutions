@@ -1,0 +1,336 @@
+import inspect
+class Node:
+    def __init__(self, index, value, prev=None, next=None):
+        self.index = index
+        self.value = value
+        self.prev = prev
+        self.next = next
+
+class SparseArray:
+    def __init__(self, length, index=0):
+        self.head = None
+        self.tail = None
+        self.length = length
+        self.index = index
+  
+    def __str__(self):
+        curr = self.head
+        string = ''
+        while curr:
+            string = (string + ', ' if string else '') + str(curr.value) + '@' + str(curr.index)
+            curr = curr.next
+        return string
+
+    def add_node_to_list_(self, index, value):
+        new_node = Node(index, value)
+
+        if not self.head:
+            self.head = new_node
+            self.tail = new_node
+        else:
+            self.add_node_sorted(new_node)
+
+    def add_node_sorted(self, node):
+        curr = self.head
+        while curr and curr.index < node.index:
+            curr = curr.next
+        self.add_before_node(node, curr)
+
+    def add_node_to_end(self, node):
+        self.tail.next = node
+        node.prev = self.tail
+        node.next = None
+        self.tail = node
+
+    def add_before_node(self, new_node, after_node):
+        if not after_node:
+            self.add_node_to_end(new_node)
+        else:
+            before = after_node.prev
+            if before:
+                before.next = new_node
+            else:
+                self.head = new_node
+            new_node.prev = before
+            new_node.next = after_node
+            after_node.prev = new_node
+
+    def get_value(self, index):
+        curr = self.head
+        while curr and curr.index != index:
+            curr = curr.next
+
+        return None if not curr else curr
+
+    def set_value(self, index, value):
+        if index >= self.length:
+            print("Out of index")
+            return
+        nodeExist = self.get_value(index)
+        if nodeExist:
+            nodeExist.value = value
+        else:
+            if value == 0:
+                return
+            self.add_node_to_list_(index, value)
+
+    def print_as_array(self):
+        cnt = 0
+        curr = self.head
+        while cnt < self.length:
+            if curr and curr.index == cnt:
+                print(curr.value, end="  ")
+                curr = curr.next
+            else:
+                print(0, end="  ")
+            cnt += 1
+        print()
+
+    def add(self, arr2):
+        if self.length != arr2.length:
+            return
+        cnt = 0
+        while cnt < self.length:
+            node1 = self.get_value(cnt)
+            node2 = arr2.get_value(cnt)
+            if node1 and node2:
+                node1.value += node2.value
+            elif not node1 and node2:
+                self.set_value(node2.index, node2.value)
+            cnt += 1
+
+class SparseMatrix:
+    def __init__(self, rows, cols):
+        self.rows = rows
+        self.cols = cols
+        self.array = SparseArray(rows)
+
+    def __str__(self):
+        string = ''
+        cnt = 0
+        curr_list = self.array.head
+        while curr_list:
+            curr = curr_list.value.head
+            string_p1 = string + f"Row ${curr_list.index}: "
+            string_p2 = ''
+            while curr:
+                string_p2 = (string_p2 + ', ' if string_p2 else '') + str(curr.index) + '@' + str(curr.value)
+                curr = curr.next
+            string = string_p1 + string_p2
+            string = string + "\n"
+            curr_list = curr_list.next
+            cnt += 1
+        return string
+
+    def get_list_(self, index):
+        curr = self.array.head
+        while curr and curr.index != index:
+            curr = curr.next
+        return None if not curr else curr.value
+
+    def set_value(self, row, col, value):
+        if row >= self.rows or col >= self.cols:
+            print("Out of index")
+            return
+        list_Exists = self.get_list_(row)
+        if list_Exists:
+            list_Exists.set_value(col, value)
+        else:
+            list_ = SparseArray(self.cols, row)
+            list_.set_value(col, value)
+            self.insert_to_sorted_matrix(list_, row)
+        
+
+    def insert_to_sorted_matrix(self, list_, rowNum):
+        curr = self.array.head
+        while curr and curr.index < rowNum:
+            curr = curr.next
+        
+        save_before = None
+        save_next = None
+        
+        if curr:
+            save_before = curr.prev
+            save_next = curr
+        else:
+            save_before = self.array.tail
+        
+        new_node = Node(rowNum, list_, save_before, save_next)
+        
+        if save_before:
+            save_before.next = new_node
+        else:
+            self.array.head = new_node
+            self.array.tail = new_node
+        if save_next:
+            save_next.prev = new_node
+        else:
+            self.array.tail = new_node
+
+    def get_value(self, row, col):
+        list_ = self.get_list_(row)
+        if not list_:
+            return None
+        node = list_.get_value(col)
+        if not node:
+            return None
+        return node.value
+
+    def print_zeros(self):
+        string = ''
+        for i in range(self.cols):
+            if i == self.cols - 1:
+                string += "0"
+                break
+            string += "0  "
+        print(string)
+        
+
+    def print_as_2darray(self):
+        cnt = 0
+        curr_list = self.array.head
+        while cnt < self.rows:
+            if curr_list and curr_list.index == cnt:
+                curr_list.value.print_as_array()
+                curr_list = curr_list.next
+            else:
+                self.print_zeros()
+            cnt += 1
+        print()
+
+def test1():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(2, 2, 2)
+    matrix.set_value(5, 5, 5)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test2():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test3():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(2, 2, 2)
+    matrix.set_value(5, 5, 5)
+    matrix.set_value(5, 5, 10)
+    value = matrix.get_value(2, 2)
+    print(value)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test4():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(1, 1, 100)
+    matrix.set_value(1, 4, 50)
+    matrix.set_value(1, 8, 50)
+    matrix.set_value(1, 11, 50)
+
+    matrix.set_value(5, 5, 10)
+    print(matrix)
+    matrix.print_as_2darray()
+
+
+def test5():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(1, 1, 100)
+    matrix.set_value(1, 4, 50)
+    matrix.set_value(1, 8, 50)
+    matrix.set_value(1, 11, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test5():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(2, 2)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(1, 1, 100)
+    matrix.set_value(1, 4, 50)
+    matrix.set_value(1, 8, 50)
+    matrix.set_value(1, 11, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test6():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(6, 6)
+    matrix.set_value(1, 0, -1)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(1, 2, 100)
+    matrix.set_value(1, 3, 50)
+    matrix.set_value(1, 4, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test7():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(1, 1)
+    matrix.set_value(0, 0, -1)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(1, 2, 100)
+    matrix.set_value(1, 3, 50)
+    matrix.set_value(1, 4, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test8():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(1, 1)
+    matrix.set_value(1, 1, 1)
+    matrix.set_value(1, 2, 100)
+    matrix.set_value(1, 3, 50)
+    matrix.set_value(1, 4, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test9():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(6, 5, 1)
+    matrix.set_value(6, 4, 100)
+    matrix.set_value(1, 8, 50)
+    matrix.set_value(1, 4, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test9():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(9, 9, 50)
+    matrix.set_value(0, 0, 1)
+    matrix.set_value(0, 9, 50)
+    print(matrix)
+    matrix.print_as_2darray()
+
+
+if __name__ == "__main__":
+    test1()
+    test2()
+    test3()
+    test4()
+    test5()
+    test6()
+    test7()
+    test8()
+    test9()
