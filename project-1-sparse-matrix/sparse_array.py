@@ -14,6 +14,14 @@ class SparseArray:
         self.tail = None
         self.length = length
 
+    def __str__(self):
+        curr = self.head
+        string = ''
+        while curr:
+            string = (string + ', ' if string else '') + str(curr.value) + '@' + str(curr.index)
+            curr = curr.next
+        return string
+
     def add_node_to_list(self, index, value):
         new_node = Node(index, value)
 
@@ -76,14 +84,6 @@ class SparseArray:
                 print(0, end="  ")
             cnt += 1
         print()
-
-    def __str__(self):
-        curr = self.head
-        string = ''
-        while curr:
-            string = (string + ', ' if string else '') + str(curr.value) + '@' + str(curr.index)
-            curr = curr.next
-        return string
 
 
 array = SparseArray(11)
