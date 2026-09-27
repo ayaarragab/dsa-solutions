@@ -198,6 +198,31 @@ class SparseMatrix:
             cnt += 1
         print()
 
+    def add(self, matrix2):
+        if self.rows != matrix2.rows or self.cols != matrix2.cols:
+            return
+        cntr = 0
+        while cntr < self.rows:
+            l1 = self.get_list_(cntr)
+            l2 = matrix2.get_list_(cntr)
+            cntc = 0
+            if l1 and l2:
+                while cntc < self.cols:
+                    node1 = l1.get_value(cntc)
+                    node2 = l2.get_value(cntc)
+                    if node1 and node2:
+                        node1.value += node2.value
+                    elif not node1 and node2:
+                        self.set_value(node2.index, node2.value)
+                    cntc += 1
+            elif not l1 and l2:
+                while cntc < self.cols:
+                    node = l2.get_value(cntc)
+                    if node:
+                        self.set_value(cntr, node.index, node.value)
+                    cntc += 1
+            cntr += 1
+
 def test1():
     func_name = inspect.currentframe().f_code.co_name
     print(f'Testing {func_name}')
@@ -323,14 +348,95 @@ def test9():
     print(matrix)
     matrix.print_as_2darray()
 
+def test10_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(10, 10)
+    matrix.set_value(9, 9, 50)
+    matrix.set_value(0, 0, 1)
+    matrix.set_value(0, 9, 50)
+    matrix2 = SparseMatrix(10, 10)
+    matrix2.set_value(9, 9, 1)
+    matrix2.set_value(0, 0, 1)
+    matrix2.set_value(0, 9, 1)
+    matrix.add(matrix2)
+    print(matrix)
+    matrix.print_as_2darray()
+
+
+def test11_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(2, 2)
+    
+    matrix.set_value(0, 0, 1)
+    matrix.set_value(1, 1, 1)
+    matrix2 = SparseMatrix(2, 2)
+    matrix2.set_value(0, 0, 1)
+    matrix2.set_value(1, 1, 1)
+    matrix.add(matrix2)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test12_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(2, 2)
+    
+    matrix.set_value(0, 0, 1)
+    matrix.set_value(1, 1, 1)
+    matrix2 = SparseMatrix(2, 2)
+    matrix.add(matrix2)
+    print(matrix)
+    matrix.print_as_2darray()
+
+def test13_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(2, 2)
+    
+    matrix.set_value(0, 0, 1)
+    matrix.set_value(1, 1, 1)
+    matrix2 = SparseMatrix(2, 2)
+    matrix2.add(matrix)
+    print(matrix2)
+    matrix2.print_as_2darray()
+
+def test14_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(5, 5)
+
+    matrix.set_value(4, 4, 1)
+    matrix.set_value(0, 0, 1)
+    matrix.set_value(1, 1, 1)
+    matrix2 = SparseMatrix(5, 5)
+    matrix2.add(matrix)
+    print(matrix2)
+    matrix2.print_as_2darray()
+
+def test15_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix1 = SparseMatrix(5, 5)
+    matrix2 = SparseMatrix(5, 5)
+    matrix1.add(matrix2)
+    print(matrix1)
+    matrix1.print_as_2darray()
 
 if __name__ == "__main__":
-    test1()
-    test2()
-    test3()
-    test4()
-    test5()
-    test6()
-    test7()
-    test8()
-    test9()
+    # test1()
+    # test2()
+    # test3()
+    # test4()
+    # test5()
+    # test6()
+    # test7()
+    # test8()
+    # test9()
+    test10_add()
+    test11_add()
+    test12_add()
+    test13_add()
+    test14_add()
+    test15_add()
