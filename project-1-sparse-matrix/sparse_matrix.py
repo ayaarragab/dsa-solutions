@@ -86,18 +86,29 @@ class SparseArray:
             cnt += 1
         print()
 
+    def is_index_exist(self, index):
+        curr = self.head
+        while curr:
+            if curr.index == index:
+                return curr
+            curr = curr.next
+        return False
+
     def add(self, arr2):
         if self.length != arr2.length:
             return
-        cnt = 0
-        while cnt < self.length:
-            node1 = self.get_value(cnt)
-            node2 = arr2.get_value(cnt)
-            if node1 and node2:
-                node1.value += node2.value
-            elif not node1 and node2:
-                self.set_value(node2.index, node2.value)
-            cnt += 1
+        curr2 = arr2.head
+        while curr2:
+            curr_exists = self.is_index_exist(curr2.index)
+            if curr_exists:
+                result = curr_exists.value + curr2.value
+                if not result:
+                    return
+                curr_exists.value = result
+            else:
+                self.set_value(curr2.index, curr2.value)
+            curr2 = curr2.next
+                
 
 class SparseMatrix:
     def __init__(self, rows, cols):
@@ -128,18 +139,28 @@ class SparseMatrix:
             curr = curr.next
         return None if not curr else curr.value
 
-    def set_value(self, row, col, value):
+    def is_valid_pair(self, row, col):
         if row >= self.rows or col >= self.cols:
             print("Out of index")
             return
+
+
+    def set_value(self, row, col, value):
         list_Exists = self.get_list_(row)
         if list_Exists:
-            list_Exists.set_value(col, value)
+            self.set_value_in_existing_list(row, col, value, list_Exists)
         else:
-            list_ = SparseArray(self.cols, row)
-            list_.set_value(col, value)
-            self.insert_to_sorted_matrix(list_, row)
-        
+            self.set_value_in_new_list(row, col, value)
+
+    def set_value_in_new_list(self, row, col, value):
+        self.is_valid_pair(row, col)
+        list_ = SparseArray(self.cols, row)
+        list_.set_value(col, value)
+        self.insert_to_sorted_matrix(list_, row)
+
+    def set_value_in_existing_list(self, row, col, value, list):
+        self.is_valid_pair(row, col)
+        list.set_value(col, value)
 
     def insert_to_sorted_matrix(self, list_, rowNum):
         curr = self.array.head
@@ -198,30 +219,51 @@ class SparseMatrix:
             cnt += 1
         print()
 
+
+    def copy_matrix(self, matrix2):
+        self.array.head = matrix2.array.head
+        self.array.tail = matrix2.array.tail
+    def is_index_exist(self, index):
+        curr = self.array.head
+        while curr:
+            if curr.index == index:
+                return curr
+            curr = curr.next
+        return False
+
     def add(self, matrix2):
-        if self.rows != matrix2.rows or self.cols != matrix2.cols:
+        if self.rows != matrix2.rows or self.cols != matrix2.cols or not matrix2.array.head:
             return
-        cntr = 0
-        while cntr < self.rows:
-            l1 = self.get_list_(cntr)
-            l2 = matrix2.get_list_(cntr)
-            cntc = 0
-            if l1 and l2:
-                while cntc < self.cols:
-                    node1 = l1.get_value(cntc)
-                    node2 = l2.get_value(cntc)
-                    if node1 and node2:
-                        node1.value += node2.value
-                    elif not node1 and node2:
-                        self.set_value(node2.index, node2.value)
-                    cntc += 1
-            elif not l1 and l2:
-                while cntc < self.cols:
-                    node = l2.get_value(cntc)
-                    if node:
-                        self.set_value(cntr, node.index, node.value)
-                    cntc += 1
-            cntr += 1
+        c2_list = matrix2.array.head
+        c1_list = self.array.head
+        if not c1_list:
+            self.copy_matrix(matrix2)
+            return
+        while c2_list:
+            is_list_exists = self.is_index_exist(c2_list.value.index)
+            if is_list_exists:
+                is_list_exists.value.add(c2_list.value)
+            else:
+                curr_node = c2_list.value.head
+                while curr_node:
+                    self.set_value(c2_list.value.index, curr_node.index, curr_node.value)
+                    curr_node = curr_node.next
+            c2_list = c2_list.next
+
+
+def test16_add():
+    func_name = inspect.currentframe().f_code.co_name
+    print(f'Testing {func_name}')
+    matrix = SparseMatrix(6, 6)
+    
+    matrix.set_value(5, 1, 1)
+    matrix.set_value(3, 1, 1)
+    matrix2 = SparseMatrix(6, 6)
+    matrix2.set_value(2, 0, 1)
+    matrix2.set_value(1, 1, 1)
+    matrix.add(matrix2)
+    print(matrix)
+    matrix.print_as_2darray()
 
 def test1():
     func_name = inspect.currentframe().f_code.co_name
@@ -424,6 +466,8 @@ def test15_add():
     print(matrix1)
     matrix1.print_as_2darray()
 
+
+
 if __name__ == "__main__":
     # test1()
     # test2()
@@ -440,3 +484,4 @@ if __name__ == "__main__":
     test13_add()
     test14_add()
     test15_add()
+    test16_add()

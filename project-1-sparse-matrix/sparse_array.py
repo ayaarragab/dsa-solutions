@@ -85,18 +85,28 @@ class SparseArray:
             cnt += 1
         print()
 
+    def is_index_exist(self, index):
+        curr = self.head
+        while curr:
+            if curr.index == index:
+                return curr
+            curr = curr.next
+        return False
+
     def add(self, arr2):
         if self.length != arr2.length:
             return
-        cnt = 0
-        while cnt < self.length:
-            node1 = self.get_value(cnt)
-            node2 = arr2.get_value(cnt)
-            if node1 and node2:
-                node1.value += node2.value
-            elif not node1 and node2:
-                self.set_value(node2.index, node2.value)
-            cnt += 1
+        curr2 = arr2.head
+        while curr2:
+            curr_exists = self.is_index_exist(curr2.index)
+            if curr_exists:
+                result = curr_exists.value + curr2.value
+                if not result:
+                    return
+                curr_exists.value = result
+            else:
+                self.set_value(curr2.index, curr2.value)
+            curr2 = curr2.next
 
 array = SparseArray(11)
 
