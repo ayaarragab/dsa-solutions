@@ -223,6 +223,13 @@ class SparseMatrix:
     def copy_matrix(self, matrix2):
         self.array.head = matrix2.array.head
         self.array.tail = matrix2.array.tail
+
+    def copy_list(self, l2):
+        curr_node = l2.value.head
+        while curr_node:
+            self.set_value(l2.value.index, curr_node.index, curr_node.value)
+            curr_node = curr_node.next
+
     def is_index_exist(self, index):
         curr = self.array.head
         while curr:
@@ -231,12 +238,14 @@ class SparseMatrix:
             curr = curr.next
         return False
 
-    def add(self, matrix2):
+    def validate_two_lists(self, matrix2):
         if self.rows != matrix2.rows or self.cols != matrix2.cols or not matrix2.array.head:
             return
+
+    def add(self, matrix2):
+        self.validate_two_lists(matrix2)
         c2_list = matrix2.array.head
-        c1_list = self.array.head
-        if not c1_list:
+        if not self.array.head:
             self.copy_matrix(matrix2)
             return
         while c2_list:
@@ -244,10 +253,7 @@ class SparseMatrix:
             if is_list_exists:
                 is_list_exists.value.add(c2_list.value)
             else:
-                curr_node = c2_list.value.head
-                while curr_node:
-                    self.set_value(c2_list.value.index, curr_node.index, curr_node.value)
-                    curr_node = curr_node.next
+                self.copy_list(c2_list)
             c2_list = c2_list.next
 
 
