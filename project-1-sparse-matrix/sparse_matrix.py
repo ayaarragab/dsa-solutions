@@ -239,7 +239,7 @@ class SparseMatrix:
         return False
 
     def validate_two_lists(self, matrix2):
-        if self.rows != matrix2.rows or self.cols != matrix2.cols or not matrix2.array.head:
+        if (self.rows, self.cols) != (matrix2.rows, matrix2.cols) or not matrix2.array.head:
             return
 
     def add(self, matrix2):
