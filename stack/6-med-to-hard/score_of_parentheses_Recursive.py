@@ -4,13 +4,11 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        self.i = 0
-        def get_score():
-            score = 0
-            while self.i < len(s) and s[self.i] != ")":
-                self.i += 1
-                inner_score = get_score()
-                score += max(2 * inner_score, 1)
-            self.i += 1
-            return score
-        return get_score()
+        stk = [0]
+        for c in s:
+            if c == "(":
+                stk.append(0)
+            else:
+                value = max(stk.pop() * 2, 1)
+                stk[-1] += value
+        return stk.pop()
