@@ -24,4 +24,8 @@ template <typename t> class Stack {
   bool isEmpty() {
     return _list.length == 0;
   }
+	
+  void display() {
+    _list.print();
+	}
 };

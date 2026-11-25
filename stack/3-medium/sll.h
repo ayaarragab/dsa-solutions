@@ -74,4 +74,16 @@ public:
 
     --length;
   }
+
+  void print() {
+    Node* curr = head;
+
+    while (curr) {
+      if (!curr->next) {
+        cout << "[" << curr->data << "]\n";
+        break;
+      }
+      cout << "[" << curr->data << "], ";
+    }
+  }
 };
