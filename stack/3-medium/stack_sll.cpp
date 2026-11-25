@@ -8,16 +8,16 @@ template <typename t> class Stack {
 
   public:
   void push(t val) {
-    _list.insert_end(val);
+    _list.insert_first(val);
   }
 
   t peek() {
-    return _list.get_tail()->data;
+    return _list.head;
   }
 
   t pop() {
     t data = peek();
-    _list.delete_end();
+    _list.delete_first();
     return data;
   }
 
