@@ -6,6 +6,7 @@ template <typename t> class Stack {
   private:
   SinglyLinkedList<t> _list;
 
+  public:
   void push(t val) {
     _list.insert_end(val);
   }
