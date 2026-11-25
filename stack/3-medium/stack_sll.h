@@ -12,7 +12,7 @@ template <typename t> class Stack {
   }
 
   t peek() {
-    return _list.head;
+    return _list.head->data;
   }
 
   t pop() {
