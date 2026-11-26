@@ -10,7 +10,9 @@ public:
   t *array{};
   int added_elements{0};
 
-  CircularQueue(int size): size(size) {}
+  CircularQueue(int size): size(size) {
+    array = new t[size];
+  }
 
   int get_next_index(int index) {
     if (index == size)
