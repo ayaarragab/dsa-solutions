@@ -42,4 +42,19 @@ public:
       return val;
     }
   }
+
+	void display() {
+		cout << "Front " << front << " - rear " << rear << "\t";
+		if (is_full())
+			cout << "full";
+		else if (is_empty()) {
+			cout << "empty\n\n";
+			return;
+		}
+		cout << "\n";
+
+		for (int cur = front, step = 0; step < added_elements; ++step, cur = get_next_index(cur))
+			cout << array[cur] << " ";
+		cout << "\n\n";
+	}
 };
