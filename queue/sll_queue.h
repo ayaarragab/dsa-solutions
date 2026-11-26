@@ -12,12 +12,12 @@ template <typename t> class Queue {
     _list.insert_end(val);
   }
 
-  t peek() {
+  t front() {
     return _list.head->data;
   }
 
-  t pop() {
-    t data = peek();
+  t dequeue() {
+    t data = front();
     _list.delete_first();
     return data;
   }
