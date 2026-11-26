@@ -31,6 +31,12 @@ template <typename t> class Queue {
     return data;
   }
 
+  t dequeue_rear() {
+    t data = rear();
+    _list.delete_end();
+    return data;
+  }
+
   bool isEmpty() {
     return _list.length == 0;
   }

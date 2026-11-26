@@ -11,10 +11,10 @@ public:
     _queue = new Queue<int>(size);
   };
   void push(int val) {
-    _queue->enqueue_front(val);
+    _queue->enqueue(val);
   }
   int pop() {
-    return _queue->dequeue();
+    return _queue->dequeue_rear();
   }
   bool isEmpty() {
     return _queue->isEmpty();
@@ -22,7 +22,7 @@ public:
   bool isFull() {
     return !_queue->isEmpty();
   }
-  bool peek() {
+  int peek() {
     return _queue->rear();
   }
 };
