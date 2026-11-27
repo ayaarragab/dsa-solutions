@@ -41,6 +41,10 @@ template <typename t> class Queue {
     return _list.length == 0;
   }
 	
+  bool isFull() {
+    return _list.length == size;
+  }
+
   void display() {
     _list.print();
 	}
