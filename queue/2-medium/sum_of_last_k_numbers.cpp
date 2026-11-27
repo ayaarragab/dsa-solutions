@@ -4,18 +4,10 @@ using namespace std;
 
 class sum_of_last_k_numbers {
 private:
-  int _get_sum() {
-    queue<int> copy_queue(q);
-    int sum = 0;
-    while (!copy_queue.empty()) {
-      sum += copy_queue.front();
-      copy_queue.pop();
-    }
-    return sum;
-  }
 
 public:
   int size;
+  int sum { 0 };
   queue<int> q;
 
   sum_of_last_k_numbers(int size) : size(size) {}
@@ -24,12 +16,16 @@ public:
 
   int next(int num) {
     if (!isFull()) {
+      sum += num;
       q.push(num);
-      return _get_sum();
+      return sum;
     } else {
+      int popped = q.front();
       q.pop();
+      sum -= popped;
       q.push(num);
-      return _get_sum();
+      sum += num;
+      return sum;
     }
   }
 };
