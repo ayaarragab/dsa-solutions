@@ -1,5 +1,6 @@
 #pragma once
 #include <bits/stdc++.h>
+#include <climits>
 #include <vector>
 using namespace std;
 
@@ -45,10 +46,27 @@ class BinaryTree{
     cout << current->val << " ";
     _print_inorder(current->right);
   }
+  bool _is_leaf(TreeNode* node) {
+    return !node->left && !node->right;
+  }
+  int _max_in_tree(TreeNode* root) {
+    if (!root)
+      return 0;
 
+    int res = root->val;
+    if (root->left)
+      res = max(res, _max_in_tree(root->left));
+    if (root->right)
+      res = max(res, _max_in_tree(root->right));
+    return res;
+  }
   public:
   void print_inorder() {
     _print_inorder(root);
     cout << endl;
+  }
+
+  int max_in_tree() {
+    return _max_in_tree(root);
   }
 };
