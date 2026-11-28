@@ -60,6 +60,11 @@ class BinaryTree{
       res = max(res, _max_in_tree(root->right));
     return res;
   }
+  int _max_depth(TreeNode *root) {
+    if (!root)
+      return 0;
+    return 1 + max(_max_depth(root->left), _max_depth(root->right));
+  }
   public:
   void print_inorder() {
     _print_inorder(root);
@@ -68,5 +73,9 @@ class BinaryTree{
 
   int max_in_tree() {
     return _max_in_tree(root);
+  }
+
+  int max_depth() {
+    return _max_depth(root);
   }
 };
