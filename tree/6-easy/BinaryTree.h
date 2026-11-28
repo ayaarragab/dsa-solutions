@@ -1,0 +1,54 @@
+#pragma once
+#include <bits/stdc++.h>
+#include <vector>
+using namespace std;
+
+class TreeNode{
+  public:
+  int val { };
+  TreeNode* left { };
+  TreeNode* right { };
+  TreeNode(int val): val(val) {}
+};
+
+class BinaryTree{
+  public:
+  TreeNode* root {  };
+  BinaryTree(int root_val) {
+    root = new TreeNode(root_val);
+  }
+
+  void add(vector<int> values, vector<char> directions) {
+    TreeNode* current = this->root;
+    for (int i = 0; i < values.size(); ++i) {
+      if (directions[i] == 'L') {
+        if (!current->left)
+          current->left = new TreeNode(values[i]);
+        else
+         assert(current->left->val == values[i]);
+        current = current->left;
+      } else {
+        if (!current->right)
+          current->right = new TreeNode(values[i]);
+        else
+         assert(current->right->val == values[i]);
+        current = current->right;
+      }
+    }
+  }
+  private:
+  
+  void _print_inorder(TreeNode* current) {
+    if (!current)
+      return;
+    _print_inorder(current->left);
+    cout << current->val << " ";
+    _print_inorder(current->right);
+  }
+
+  public:
+  void print_inorder() {
+    _print_inorder(root);
+    cout << endl;
+  }
+};
