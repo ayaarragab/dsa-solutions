@@ -73,6 +73,13 @@ class BinaryTree{
     currentSum += root->val;
     return _have_path_sum_eq_target(root->left, targetSum, currentSum) || _have_path_sum_eq_target(root->right, targetSum, currentSum);
   }
+  bool _is_perfect(TreeNode* root, int height) {
+    if (!root)
+      return false;
+    if (_is_leaf(root))
+      return height == 1;
+    return _is_perfect(root->left, height - 1) && _is_perfect(root->right, height - 1);
+  }
   public:
   void print_inorder() {
     _print_inorder(root);
@@ -89,5 +96,9 @@ class BinaryTree{
 
   bool have_path_sum_eq_target(int targetSum) {
     return _have_path_sum_eq_target(root, targetSum);
+  }
+
+  bool is_perfect() {
+    return _is_perfect(root, max_depth());
   }
 };

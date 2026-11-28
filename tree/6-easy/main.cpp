@@ -1,14 +1,17 @@
 #include "BinaryTree.h"
 
 int main() {
-	BinaryTree tree(1);
-	tree.add( { 2, 4, 7 }, { 'L', 'L', 'L' });
-	tree.add( { 2, 4, 8 }, { 'L', 'L', 'R' });
-	tree.add( { 2, 5, 9 }, { 'L', 'R', 'R' });
-	tree.add( { 3, 6, 10 }, { 'R', 'R', 'L' });
+BinaryTree tree(1);
 
-	tree.print_inorder();
+tree.add({2}, {'L'});
+tree.add({3}, {'R'});
+
+tree.add({2, 4}, {'L', 'L'});
+tree.add({2, 5}, {'L', 'R'});
+
+tree.add({3, 6}, {'R', 'L'});
+tree.add({3, 7}, {'R', 'R'});
 	// 7 4 8 2 5 9 1 3 10 6
 
-  cout << tree.have_path_sum_eq_target(16) << endl;
+  cout << tree.is_perfect() << endl;
 }
