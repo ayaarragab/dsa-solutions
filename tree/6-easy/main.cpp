@@ -10,18 +10,5 @@ int main() {
 	tree.print_inorder();
 	// 7 4 8 2 5 9 1 3 10 6
 
-  cout << tree.max_depth() << endl;
-
-  BinaryTree tree2(1);
-
-  tree2.add({2}, {'L'});
-  tree2.add({3}, {'R'});
-  tree2.add({4}, {'L', 'L'});
-  tree2.add({5}, {'L', 'R'});
-  tree2.add({6}, {'R', 'L'});
-  tree2.add({7}, {'R', 'R'});
-
-// Expected Maximum Depth: 3
-  cout << tree2.max_depth() << endl;
-	return 0;
+  cout << tree.have_path_sum_eq_target(16) << endl;
 }

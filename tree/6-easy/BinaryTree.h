@@ -65,6 +65,14 @@ class BinaryTree{
       return 0;
     return 1 + max(_max_depth(root->left), _max_depth(root->right));
   }
+  bool _have_path_sum_eq_target(TreeNode *root, int targetSum, int currentSum = 0) {
+    if (!root)
+      return false;
+    if (_is_leaf(root))
+      return currentSum == targetSum;
+    currentSum += root->val;
+    return _have_path_sum_eq_target(root->left, targetSum, currentSum) || _have_path_sum_eq_target(root->right, targetSum, currentSum);
+  }
   public:
   void print_inorder() {
     _print_inorder(root);
@@ -77,5 +85,9 @@ class BinaryTree{
 
   int max_depth() {
     return _max_depth(root);
+  }
+
+  bool have_path_sum_eq_target(int targetSum) {
+    return _have_path_sum_eq_target(root, targetSum);
   }
 };
