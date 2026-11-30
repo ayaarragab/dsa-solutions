@@ -1,13 +1,13 @@
 #include "BinaryTree.h"
 
-template <typename t> void print_vector(vector<t> vec) {
-  for (int i = 0; i < vec.size(); ++i) {
-    cout << vec[i] << " ";
-  }
-  cout << endl;
-}
-
 int main() {
-  cout << BinaryTree<char>::from_postfix_to_infix("23+4*") << endl;
-  return 0;
+	BinaryTree tree(1);
+	tree.add( { 2 }, { 'L' });
+	tree.add( { 3 }, { 'R' });
+	// tree.add( { 2, 4, 8 }, { 'L', 'L', 'R' });
+	// tree.add( { 2, 5, 9 }, { 'L', 'R', 'R' });
+	// tree.add( { 3, 6, 10 }, { 'R', 'R', 'L' });
+  tree.print_inorder();
+  cout << tree.serialize(tree.root) << endl;
+  cout << tree.serialize_canoncial(tree.root) << endl;
 }
