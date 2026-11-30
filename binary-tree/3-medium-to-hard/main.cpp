@@ -8,7 +8,7 @@ void print_vector(vector<int> vec) {
 }
 
 int main() {
-  BinaryTree tree(1);
+  BinaryTree<int> tree(1);
 
   tree.add({2}, {'L'});
   tree.add({3}, {'R'});

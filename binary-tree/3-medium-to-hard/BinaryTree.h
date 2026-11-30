@@ -1,25 +1,29 @@
 #pragma once
 #include <bits/stdc++.h>
+#include <cctype>
 #include <climits>
 #include <vector>
 using namespace std;
 
-class TreeNode {
+template <typename t> class TreeNode {
 public:
-  int val{};
-  TreeNode *left{};
-  TreeNode *right{};
-  TreeNode(int val) : val(val) {}
+  t val{};
+  TreeNode<t> *left{};
+  TreeNode<t> *right{};
+  TreeNode<t>(t val) : val(val) {}
 };
 
-class BinaryTree {
+template <typename t> class BinaryTree {
 public:
-  TreeNode *root{};
-  BinaryTree(int root_val) { root = new TreeNode(root_val); }
+  TreeNode<t> *root{};
+  string postfix_expression {  };
+  BinaryTree(t root_val, string postfix_expression = ""): postfix_expression(postfix_expression) { 
+    root = new TreeNode(root_val);
+  }
 
-  void add(vector<int> values, vector<char> directions) {
-    TreeNode *current = this->root;
-    for (int i = 0; i < values.size(); ++i) {
+  void add(vector<t> values, vector<char> directions) {
+    TreeNode<t> *current = this->root;
+    for (t i = 0; i < values.size(); ++i) {
       if (directions[i] == 'L') {
         if (!current->left)
           current->left = new TreeNode(values[i]);
@@ -37,32 +41,32 @@ public:
   }
 
 private:
-  void _print_inorder(TreeNode *current) {
+  void _prt_inorder(TreeNode<t> *current) {
     if (!current)
       return;
-    _print_inorder(current->left);
+    _prt_inorder(current->left);
     cout << current->val << " ";
-    _print_inorder(current->right);
+    _prt_inorder(current->right);
   }
-  bool _is_leaf(TreeNode *node) { return !node->left && !node->right; }
-  int _max_in_tree(TreeNode *root) {
+  bool _is_leaf(TreeNode<t> *node) { return !node->left && !node->right; }
+  t _max_in_tree(TreeNode<t> *root) {
     if (!root)
       return 0;
 
-    int res = root->val;
+    t res = root->val;
     if (root->left)
       res = max(res, _max_in_tree(root->left));
     if (root->right)
       res = max(res, _max_in_tree(root->right));
     return res;
   }
-  int _max_depth(TreeNode *root) {
+  t _max_depth(TreeNode<t> *root) {
     if (!root)
       return 0;
     return 1 + max(_max_depth(root->left), _max_depth(root->right));
   }
-  bool _have_path_sum_eq_target(TreeNode *root, int targetSum,
-                                int currentSum = 0) {
+  bool _have_path_sum_eq_target(TreeNode<t> *root, t targetSum,
+                                t currentSum = 0) {
     if (!root)
       return false;
     if (_is_leaf(root))
@@ -71,7 +75,7 @@ private:
     return _have_path_sum_eq_target(root->left, targetSum, currentSum) ||
            _have_path_sum_eq_target(root->right, targetSum, currentSum);
   }
-  bool _is_perfect(TreeNode *root, int height) {
+  bool _is_perfect(TreeNode<t> *root, t height) {
     if (!root)
       return false;
     if (_is_leaf(root))
@@ -80,15 +84,15 @@ private:
            _is_perfect(root->right, height - 1);
   }
 
-  vector<int> _left_tree_boundary(TreeNode* root) {
-    vector<int> left_boundary_nodes;
-    queue<TreeNode*> nodes_queue;
+  vector<t> _left_tree_boundary(TreeNode<t>* root) {
+    vector<t> left_boundary_nodes;
+    queue<TreeNode<t>*> nodes_queue;
     nodes_queue.push(root);
     while (!nodes_queue.empty()) {
-      int sz = nodes_queue.size();
+      t sz = nodes_queue.size();
       bool firstTime = true;
       while (sz--) {
-        TreeNode* curr = nodes_queue.front();
+        TreeNode<t>* curr = nodes_queue.front();
         nodes_queue.pop();
         if (firstTime){
           left_boundary_nodes.push_back(curr->val);
@@ -104,23 +108,48 @@ private:
     return left_boundary_nodes;
   }
 
+  TreeNode<char>* _build_from_postfix(string expression) {
+    stack<TreeNode<char>*> expression_stk;
+    TreeNode<char>* root;
+    for (char c: expression) {
+      TreeNode<char>* node = new TreeNode<char>(c);
+      if (isdigit(c)) {
+        expression_stk.push(node);
+      } else {
+        TreeNode<char>* op_right = expression_stk.top();
+        expression_stk.pop();
+        TreeNode<char>* op_left = expression_stk.top();
+        expression_stk.pop();
+        node->left = op_left;
+        node->right = op_right;
+        expression_stk.push(node);
+        root = node;
+      }
+    }
+    return root;
+  }
+
 public:
   void print_inorder() {
-    _print_inorder(root);
+    _prt_inorder(root);
     cout << endl;
   }
 
-  int max_in_tree() { return _max_in_tree(root); }
+  t max_in_tree() { return _max_in_tree(root); }
 
-  int max_depth() { return _max_depth(root); }
+  t max_depth() { return _max_depth(root); }
 
-  bool have_path_sum_eq_target(int targetSum) {
+  bool have_path_sum_eq_target(t targetSum) {
     return _have_path_sum_eq_target(root, targetSum);
   }
 
   bool is_perfect() { return _is_perfect(root, max_depth()); }
 
-  vector<int> left_tree_boundary() {
+  vector<t> left_tree_boundary() {
     return _left_tree_boundary(root);
+  }
+
+  TreeNode<char>* build_from_postfix() {
+    return _build_from_postfix(postfix_expression);
   }
 };
