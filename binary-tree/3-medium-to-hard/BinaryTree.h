@@ -16,13 +16,12 @@ public:
 template <typename t> class BinaryTree {
 public:
   TreeNode<t> *root{};
-  string postfix_expression {  };
-  BinaryTree<t>(t root_val){ 
-    root = new TreeNode(root_val);
-  }
+  string postfix_expression{};
+  BinaryTree<t>(t root_val) { root = new TreeNode(root_val); }
 
-  BinaryTree<t>(string postfix_expression): postfix_expression(postfix_expression){}
-  
+  BinaryTree<t>(string postfix_expression)
+      : postfix_expression(postfix_expression) {}
+
   void add(vector<t> values, vector<char> directions) {
     TreeNode<t> *current = this->root;
     for (t i = 0; i < values.size(); ++i) {
@@ -87,17 +86,17 @@ private:
            _is_perfect(root->right, height - 1);
   }
 
-  vector<t> _left_tree_boundary(TreeNode<t>* root) {
+  vector<t> _left_tree_boundary(TreeNode<t> *root) {
     vector<t> left_boundary_nodes;
-    queue<TreeNode<t>*> nodes_queue;
+    queue<TreeNode<t> *> nodes_queue;
     nodes_queue.push(root);
     while (!nodes_queue.empty()) {
       t sz = nodes_queue.size();
       bool firstTime = true;
       while (sz--) {
-        TreeNode<t>* curr = nodes_queue.front();
+        TreeNode<t> *curr = nodes_queue.front();
         nodes_queue.pop();
-        if (firstTime){
+        if (firstTime) {
           left_boundary_nodes.push_back(curr->val);
           firstTime = !firstTime;
         }
@@ -105,23 +104,22 @@ private:
           nodes_queue.push(curr->left);
         if (curr->right)
           nodes_queue.push(curr->right);
-        
       }
     }
     return left_boundary_nodes;
   }
 
-  TreeNode<char>* _build_from_postfix(string expression) {
-    stack<TreeNode<char>*> expression_stk;
-    TreeNode<char>* root;
-    for (char c: expression) {
-      TreeNode<char>* node = new TreeNode<char>(c);
+  TreeNode<char> *_build_from_postfix(string expression) {
+    stack<TreeNode<char> *> expression_stk;
+    TreeNode<char> *root;
+    for (char c : expression) {
+      TreeNode<char> *node = new TreeNode<char>(c);
       if (isdigit(c)) {
         expression_stk.push(node);
       } else {
-        TreeNode<char>* op_right = expression_stk.top();
+        TreeNode<char> *op_right = expression_stk.top();
         expression_stk.pop();
-        TreeNode<char>* op_left = expression_stk.top();
+        TreeNode<char> *op_left = expression_stk.top();
         expression_stk.pop();
         node->left = op_left;
         node->right = op_right;
@@ -132,8 +130,8 @@ private:
     return root;
   }
 
-    static void _print_postorder(TreeNode<t>* root) {
-    TreeNode<t>* current = root;
+  static void _print_postorder(TreeNode<t> *root) {
+    TreeNode<t> *current = root;
     if (!current)
       return;
     _print_postorder(current->left);
@@ -147,11 +145,10 @@ public:
     cout << endl;
   }
 
-  static void print_postorder(TreeNode<t>* root) {
+  static void print_postorder(TreeNode<t> *root) {
     _print_postorder(root);
     cout << endl;
   }
-
 
   t max_in_tree() { return _max_in_tree(root); }
 
@@ -163,11 +160,9 @@ public:
 
   bool is_perfect() { return _is_perfect(root, max_depth()); }
 
-  vector<t> left_tree_boundary() {
-    return _left_tree_boundary(root);
-  }
+  vector<t> left_tree_boundary() { return _left_tree_boundary(root); }
 
-  TreeNode<char>* build_from_postfix() {
+  TreeNode<char> *build_from_postfix() {
     return _build_from_postfix(postfix_expression);
   }
 };
