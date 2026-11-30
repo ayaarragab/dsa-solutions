@@ -17,10 +17,12 @@ template <typename t> class BinaryTree {
 public:
   TreeNode<t> *root{};
   string postfix_expression {  };
-  BinaryTree(t root_val, string postfix_expression = ""): postfix_expression(postfix_expression) { 
+  BinaryTree<t>(t root_val){ 
     root = new TreeNode(root_val);
   }
 
+  BinaryTree<t>(string postfix_expression): postfix_expression(postfix_expression){}
+  
   void add(vector<t> values, vector<char> directions) {
     TreeNode<t> *current = this->root;
     for (t i = 0; i < values.size(); ++i) {
@@ -44,17 +46,11 @@ private:
   void _print_inorder(TreeNode<t> *current) {
     if (!current)
       return;
-    _prt_inorder(current->left);
+    _print_inorder(current->left);
     cout << current->val << " ";
-    _prt_inorder(current->right);
+    _print_inorder(current->right);
   }
-  void _print_postorder(TreeNode<t> *current) {
-    if (!current)
-      return;
-    _prt_inorder(current->left);
-    _prt_inorder(current->right);
-    cout << current->val << " ";
-  }
+
   bool _is_leaf(TreeNode<t> *node) { return !node->left && !node->right; }
   t _max_in_tree(TreeNode<t> *root) {
     if (!root)
@@ -136,16 +132,26 @@ private:
     return root;
   }
 
+    static void _print_postorder(TreeNode<t>* root) {
+    TreeNode<t>* current = root;
+    if (!current)
+      return;
+    _print_postorder(current->left);
+    _print_postorder(current->right);
+    cout << current->val;
+  }
+
 public:
   void print_inorder() {
     _print_inorder(root);
     cout << endl;
   }
 
-  void print_postorder() {
+  static void print_postorder(TreeNode<t>* root) {
     _print_postorder(root);
     cout << endl;
   }
+
 
   t max_in_tree() { return _max_in_tree(root); }
 

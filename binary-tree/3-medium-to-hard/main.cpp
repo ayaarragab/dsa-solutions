@@ -8,17 +8,10 @@ void print_vector(vector<int> vec) {
 }
 
 int main() {
-  BinaryTree<int> tree(1);
-
-  tree.add({2}, {'L'});
-  tree.add({3}, {'R'});
-
-  tree.add({2, 4}, {'L', 'L'});
-  tree.add({2, 5}, {'L', 'R'});
-
-  tree.add({3, 6}, {'R', 'L'});
-  tree.add({3, 7}, {'R', 'R'});
+  BinaryTree<char> tree("23+4*");
   // 7 4 8 2 5 9 1 3 10 6
 
-  print_vector(tree.left_tree_boundary());
+  TreeNode<char>* root = tree.build_from_postfix();
+  cout << "Root is " << root->val << endl;
+  BinaryTree<char>::print_postorder(root);
 }
