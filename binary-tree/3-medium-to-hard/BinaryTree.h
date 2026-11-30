@@ -41,12 +41,19 @@ public:
   }
 
 private:
-  void _prt_inorder(TreeNode<t> *current) {
+  void _print_inorder(TreeNode<t> *current) {
     if (!current)
       return;
     _prt_inorder(current->left);
     cout << current->val << " ";
     _prt_inorder(current->right);
+  }
+  void _print_postorder(TreeNode<t> *current) {
+    if (!current)
+      return;
+    _prt_inorder(current->left);
+    _prt_inorder(current->right);
+    cout << current->val << " ";
   }
   bool _is_leaf(TreeNode<t> *node) { return !node->left && !node->right; }
   t _max_in_tree(TreeNode<t> *root) {
@@ -131,7 +138,12 @@ private:
 
 public:
   void print_inorder() {
-    _prt_inorder(root);
+    _print_inorder(root);
+    cout << endl;
+  }
+
+  void print_postorder() {
+    _print_postorder(root);
     cout << endl;
   }
 
