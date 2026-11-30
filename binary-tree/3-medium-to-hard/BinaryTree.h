@@ -139,6 +139,10 @@ private:
     cout << current->val;
   }
 
+  void _print_inorder_iteratively(TreeNode<t> *root) {}
+
+  void _from_postfix_to_infix(string expression) {}
+
 public:
   void print_inorder() {
     _print_inorder(root);
