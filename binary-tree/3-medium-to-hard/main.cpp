@@ -1,6 +1,6 @@
 #include "BinaryTree.h"
 
-void print_vector(vector<int> vec) {
+template <typename t> void print_vector(vector<t> vec) {
   for (int i = 0; i < vec.size(); ++i) {
     cout << vec[i] << " ";
   }
@@ -8,10 +8,6 @@ void print_vector(vector<int> vec) {
 }
 
 int main() {
-  BinaryTree<char> tree("23+4*");
-  // 7 4 8 2 5 9 1 3 10 6
-
-  TreeNode<char>* root = tree.build_from_postfix();
-  cout << "Root is " << root->val << endl;
-  BinaryTree<char>::print_postorder(root);
+  cout << BinaryTree<char>::from_postfix_to_infix("23+4*") << endl;
+  return 0;
 }

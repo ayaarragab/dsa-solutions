@@ -22,6 +22,9 @@ public:
   BinaryTree<t>(string postfix_expression)
       : postfix_expression(postfix_expression) {}
 
+  BinaryTree<t>(TreeNode<t> *root)
+      : root(root) {}
+
   void add(vector<t> values, vector<char> directions) {
     TreeNode<t> *current = this->root;
     for (t i = 0; i < values.size(); ++i) {
@@ -109,7 +112,7 @@ private:
     return left_boundary_nodes;
   }
 
-  TreeNode<char> *_build_from_postfix(string expression) {
+  static TreeNode<char> *_build_from_postfix(string expression) {
     stack<TreeNode<char> *> expression_stk;
     TreeNode<char> *root;
     for (char c : expression) {
@@ -139,9 +142,25 @@ private:
     cout << current->val;
   }
 
-  void _print_inorder_iteratively(TreeNode<t> *root) {}
-
-  string _from_postfix_to_infix(string expression) {}
+  vector<t> _get_inorder_vec_iteratively(TreeNode<t> *root) {
+    stack<pair<TreeNode<t>*, bool>> call_stack_sim;
+    vector<t> result;
+    call_stack_sim.push({ root, false });
+    while (!call_stack_sim.empty()) {
+      pair<TreeNode<t>*, bool> curr_pair = call_stack_sim.top();
+      call_stack_sim.pop();
+      if (curr_pair.second) {
+        result.push_back(curr_pair.first->val);
+      } else {
+        if (curr_pair.first->right)
+          call_stack_sim.push({ curr_pair.first->right, false });
+        call_stack_sim.push({ curr_pair.first, true });
+        if (curr_pair.first->left)
+          call_stack_sim.push({ curr_pair.first->left, false });
+      }
+    }
+    return result;
+  }
 
 public:
   void print_inorder() {
@@ -166,15 +185,20 @@ public:
 
   vector<t> left_tree_boundary() { return _left_tree_boundary(root); }
 
-  TreeNode<char> *build_from_postfix() {
+  static TreeNode<char> *build_from_postfix(string postfix_expression) {
     return _build_from_postfix(postfix_expression);
   }
 
-  void print_inorder_iteratively() {
-    return _print_inorder_iteratively(root);
+  vector<t> get_inorder_vec_iteratively() {
+    return _get_inorder_vec_iteratively(root);
   }
 
-  string from_postfix_to_infix() {
-    return _from_postfix_to_infix();
+  static string from_postfix_to_infix(string expression) {
+    vector<t> vec = (new BinaryTree<t>(_build_from_postfix(expression)))->get_inorder_vec_iteratively();
+    string infix = "";
+    for (char c : vec) {
+      infix += c;
+    }
+    return infix;
   }
 };
