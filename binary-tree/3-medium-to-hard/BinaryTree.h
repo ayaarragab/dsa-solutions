@@ -2,6 +2,7 @@
 #include <bits/stdc++.h>
 #include <cctype>
 #include <climits>
+#include <string>
 #include <vector>
 using namespace std;
 
@@ -162,6 +163,44 @@ private:
     return result;
   }
 
+  string serialize_canoncial(TreeNode<t>* root) {
+    string repr = "";
+    string lrepr;
+    string rrepr;
+    repr += "(" + to_string(root->val);
+    if (root->left) {
+      lrepr = "(" + serialize_canoncial(root->left) + ")";
+    } else
+      lrepr = "()";
+    if (root->right) {
+      rrepr = "(" + serialize_canoncial(root->right) + ")";
+    } else
+      rrepr = "()";
+    if (lrepr < rrepr)
+      repr += (lrepr + rrepr);
+    else
+      repr += (rrepr + lrepr);
+    repr += ")";
+    return repr;
+  }
+
+  string serialize(TreeNode<t>* root) {
+    string repr = "";
+    string lrepr;
+    string rrepr;
+    repr += "(" + to_string(root->val);
+    if (root->left) {
+      lrepr = "(" + serialize(root->left) + ")";
+    } else
+      lrepr = "()";
+    if (root->right) {
+      rrepr = "(" + serialize(root->right) + ")";
+    } else
+      rrepr = "()";
+    repr += (lrepr + rrepr + ")"); 
+    return repr;
+  }
+
 public:
   void print_inorder() {
     _print_inorder(root);
@@ -200,5 +239,9 @@ public:
       infix += c;
     }
     return infix;
+  }
+
+  string serialize_with_parenthese() {
+    return _serialize_with_parenthese(root);
   }
 };
