@@ -141,7 +141,7 @@ private:
 
   void _print_inorder_iteratively(TreeNode<t> *root) {}
 
-  void _from_postfix_to_infix(string expression) {}
+  string _from_postfix_to_infix(string expression) {}
 
 public:
   void print_inorder() {
@@ -168,5 +168,13 @@ public:
 
   TreeNode<char> *build_from_postfix() {
     return _build_from_postfix(postfix_expression);
+  }
+
+  void print_inorder_iteratively() {
+    return _print_inorder_iteratively(root);
+  }
+
+  string from_postfix_to_infix() {
+    return _from_postfix_to_infix();
   }
 };
