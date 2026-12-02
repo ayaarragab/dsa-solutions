@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <cstddef>
 using namespace std;
 
 template <typename t> class TreeNode {
@@ -19,8 +20,7 @@ public:
   BinaryTree<t>(string postfix_expression)
       : postfix_expression(postfix_expression) {}
 
-  BinaryTree<t>(TreeNode<t> *root)
-      : root(root) {}
+  BinaryTree<t>(TreeNode<t> *root) : root(root) {}
 
   void add(vector<t> values, vector<char> directions) {
     TreeNode<t> *current = this->root;
@@ -140,30 +140,31 @@ private:
   }
 
   vector<t> _get_inorder_vec_iteratively(TreeNode<t> *root) {
-    stack<pair<TreeNode<t>*, bool>> call_stack_sim;
+    stack<pair<TreeNode<t> *, bool>> call_stack_sim;
     vector<t> result;
-    call_stack_sim.push({ root, false });
+    call_stack_sim.push({root, false});
     while (!call_stack_sim.empty()) {
-      pair<TreeNode<t>*, bool> curr_pair = call_stack_sim.top();
+      pair<TreeNode<t> *, bool> curr_pair = call_stack_sim.top();
       call_stack_sim.pop();
       if (curr_pair.second) {
         result.push_back(curr_pair.first->val);
       } else {
         if (curr_pair.first->right)
-          call_stack_sim.push({ curr_pair.first->right, false });
-        call_stack_sim.push({ curr_pair.first, true });
+          call_stack_sim.push({curr_pair.first->right, false});
+        call_stack_sim.push({curr_pair.first, true});
         if (curr_pair.first->left)
-          call_stack_sim.push({ curr_pair.first->left, false });
+          call_stack_sim.push({curr_pair.first->left, false});
       }
     }
     return result;
   }
 
-  TreeNode<t>* min_node(TreeNode<t>* cur) {
-		while (cur && cur->left)
-			cur = cur->left;
-		return cur;
-	}
+  TreeNode<t> *min_node(TreeNode<t> *cur) {
+    while (cur && cur->left)
+      cur = cur->left;
+    return cur;
+  }
+
 public:
   void print_inorder() {
     _print_inorder(root);
@@ -196,56 +197,99 @@ public:
   }
 
   static string from_postfix_to_infix(string expression) {
-    vector<t> vec = (new BinaryTree<t>(_build_from_postfix(expression)))->get_inorder_vec_iteratively();
+    vector<t> vec = (new BinaryTree<t>(_build_from_postfix(expression)))
+                        ->get_inorder_vec_iteratively();
     string infix = "";
     for (char c : vec) {
       infix += c;
     }
     return infix;
   }
-	
-  
-  TreeNode<t>* deleteNode(TreeNode<t>* root, int key) {
-        if(!root)
-            return nullptr;
-        else if(root->val > key)
-            root->left = deleteNode(root->left, key);   
-        else if(root->val < key)
-            root->right = deleteNode(root->right, key);
-        else {
-            TreeNode<t>* temp = root;
-            if(!root->left && !root->right)
-                return nullptr;
-            else if(!root->right)
-                root = root->left;
-            else if(!root->left)
-                root = root->right;
-            else {
-                TreeNode<t>* successor = min_node(root->right);
-                root->val = successor->val;
-                root->right = deleteNode(root->right, root->val);
-                temp = nullptr;
-            }
-            if(temp)
-                delete temp;
-        }
-        return root;
+
+  TreeNode<t> *deleteNode(TreeNode<t> *root, int key) {
+    if (!root)
+      return nullptr;
+    else if (root->val > key)
+      root->left = deleteNode(root->left, key);
+    else if (root->val < key)
+      root->right = deleteNode(root->right, key);
+    else {
+      TreeNode<t> *temp = root;
+      if (!root->left && !root->right)
+        return nullptr;
+      else if (!root->right)
+        root = root->left;
+      else if (!root->left)
+        root = root->right;
+      else {
+        TreeNode<t> *successor = min_node(root->right);
+        root->val = successor->val;
+        root->right = deleteNode(root->right, root->val);
+        temp = nullptr;
+      }
+      if (temp)
+        delete temp;
+    }
+    return root;
   }
 
-  void insert_node(TreeNode<t>* root, int val) {
-    if(!root)
+  void insert_node(TreeNode<t> *root, int val) {
+    if (!root)
       root = new TreeNode<t>(val);
-    if(val < root->val) {
-      if (!root->left)
-        root->left = new TreeNode<t>(val);
+    if (val < root->val) {
+      if (!root->left) {
+        TreeNode<t> *new_node = new TreeNode<t>(val);
+        root->left = new_node;
+        new_node->parent = root;
+      }
       else
         insert_node(root->left, val);
-    }
-    else if(val < root->val) {
-      if (!root->right)
-        root->right = new TreeNode<t>(val);
+    } else if (val < root->val) {
+      if (!root->right) {
+        TreeNode<t> *new_node = new TreeNode<t>(val);
+        root->right = new_node;
+        new_node->parent = root;
+      }
       else
         insert_node(root->right, val);
     }
+  }
+
+  TreeNode<t> *searchBST(TreeNode<t> *root, int val) {
+    TreeNode<t> *curr = root;
+    while (curr) {
+      if (curr->val == val)
+        return curr;
+      else if (val < curr->val)
+        curr = curr->left;
+      else
+        curr = curr->right;
+    }
+    return nullptr;
+  }
+  bool isLeaf(TreeNode<t> *root) {
+    return (!root->left && !root->right);
+  }
+  
+  TreeNode<t> *successor(int val) {
+    TreeNode<t> *targetNode = searchBST(root, val);
+    if (!targetNode)
+      return nullptr;
+    
+    if(targetNode->right) {
+      if (isLeaf(targetNode->right)) {
+        return targetNode->right;
+      } else
+        return min_node(targetNode->right);
+    }
+
+    TreeNode<t> *parent = targetNode->parent;
+    
+    while (parent && parent->right != targetNode) {
+      targetNode = parent, parent = parent->parent;
+    }
+    if (parent)
+      return parent;
+    return nullptr;
   }
 };
