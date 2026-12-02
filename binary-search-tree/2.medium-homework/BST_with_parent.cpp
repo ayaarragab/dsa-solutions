@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 #include <cstddef>
+#include <vector>
 using namespace std;
 
 template <typename t> class TreeNode {
@@ -298,7 +299,40 @@ public:
       return parent;
     return nullptr;
   }
+
+  void successor_queries(TreeNode<t>* root, vector<vector<int>>& queries, int &prev) {
+    if(!root)
+      return;
+    successor_queries(root->left, queries, prev);
+    
+    if (prev != -1)
+      queries.push_back({ prev, root->val });
+    
+    prev = root->val;
+    
+    successor_queries(root->right, queries, prev);
+  }
+  vector<vector<int>> successor_queries() {
+    int prev = -1;
+    vector<vector<int>> sucessors;
+    successor_queries(root, sucessors, prev);
+    return sucessors;
+  }
 };
+
+
+
+template <typename t> void print_vector(vector<t> vec) {
+  for (int i = 0; i < vec.size(); ++i) {
+    cout << vec[i] << " ";
+  }
+  cout << endl;
+}
+
+template <typename t> void print_vectors(vector<vector<t>>& vec) {
+  for (vector<t>& v : vec)
+    print_vector(v);
+}
 
 int main() {
   BinaryTree<int> tree(20);
@@ -307,10 +341,8 @@ int main() {
   tree.add({ 30, 40 }, { 'R', 'R' });
   tree.add({ 30, 17 }, { 'R', 'L' });
 
-  TreeNode<int> *successor = tree.successor(17);
-
-  if (successor)
-    cout << successor->val << endl;
+  vector<vector<int>> vec = tree.successor_queries();
+  print_vectors(vec);
   
   return 0;
 }
