@@ -26,14 +26,20 @@ public:
     TreeNode<t> *current = this->root;
     for (t i = 0; i < values.size(); ++i) {
       if (directions[i] == 'L') {
-        if (!current->left)
-          current->left = new TreeNode(values[i]);
+        if (!current->left) {
+          TreeNode<int> *newNode = new TreeNode(values[i]);
+          current->left = newNode;
+          newNode->parent = current;
+        }
         else
           assert(current->left->val == values[i]);
         current = current->left;
       } else {
-        if (!current->right)
-          current->right = new TreeNode(values[i]);
+        if (!current->right) {
+          TreeNode<int> *newNode = new TreeNode(values[i]);
+          current->right = newNode;
+          newNode->parent = current;
+        }
         else
           assert(current->right->val == values[i]);
         current = current->right;
@@ -285,7 +291,7 @@ public:
 
     TreeNode<t> *parent = targetNode->parent;
     
-    while (parent && parent->right != targetNode) {
+    while (parent && parent->right == targetNode) {
       targetNode = parent, parent = parent->parent;
     }
     if (parent)
@@ -293,3 +299,18 @@ public:
     return nullptr;
   }
 };
+
+int main() {
+  BinaryTree<int> tree(20);
+  tree.add({ 15, 12 }, { 'L', 'L' });
+  tree.add({ 15, 17 }, { 'L', 'R' });
+  tree.add({ 30, 40 }, { 'R', 'R' });
+  tree.add({ 30, 17 }, { 'R', 'L' });
+
+  TreeNode<int> *successor = tree.successor(17);
+
+  if (successor)
+    cout << successor->val << endl;
+  
+  return 0;
+}
