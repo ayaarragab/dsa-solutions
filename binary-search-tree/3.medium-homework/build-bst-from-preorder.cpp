@@ -262,12 +262,59 @@ public:
     root->right = build_from_preorder(preorder, split, end, idx);
     return root;
   }
+static void _insert_level_order(TreeNode<t>*& root, int val) {
+    if (!root) {
+        root = new TreeNode<t>(val);
+        return;
+    }
+
+    TreeNode<t>* current = root;
+
+    while (true) {
+        if (val < current->val) {
+            if (!current->left) {
+                current->left = new TreeNode<t>(val);
+                return;
+            }
+
+            current = current->left;
+        }
+        else if (val > current->val) {
+            if (!current->right) {
+                current->right = new TreeNode<t>(val);
+                return;
+            }
+
+            current = current->right;
+        }
+        else {
+            return; // Ignore duplicates
+        }
+    }
+}
+
+static TreeNode<t>* build_from_level_order(
+    const vector<int>& level_order,
+    TreeNode<t>*& root,
+    int& abs_root_val
+) {
+    for (int index = 0; index < level_order.size(); ++index) {
+        _insert_level_order(root, level_order[index]);
+
+        if (index == 0)
+            abs_root_val = level_order[index];
+    }
+
+    return root;
+}
 };
 
 int main() {
-  vector<int> preorder = { 50, 20, 15, 45, 35, 60, 70, 73 };
+  vector<int> level_order = { 50, 20, 60, 15, 45, 70, 35, 73 };
   int idx = 0;
-  TreeNode<int>* root = BinaryTree<int>::build_from_preorder(preorder, preorder.begin(), preorder.end(), idx);
+  TreeNode<int>* node = nullptr;
+  int abs_root_val = -1;
+  TreeNode<int>* root = BinaryTree<int>::build_from_level_order(level_order, node, abs_root_val);
   BinaryTree<int> tree(root);
   tree.print_inorder();
   return 0;
