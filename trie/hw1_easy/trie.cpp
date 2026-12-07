@@ -9,12 +9,13 @@ private:
 
 public:
 	Trie() {
-		// set an array to 0s. Here pointers to null
 		memset(child, 0, sizeof(child));
 	}
   void insert(string s, int idx = 0) {
-    if (idx == s.length())
+    if (idx == s.length()) {
+      is_leaf = true;
       return;
+    }
     int pos = s[idx] - 'a';
     if (!child[pos])
       child[pos] = new Trie();
