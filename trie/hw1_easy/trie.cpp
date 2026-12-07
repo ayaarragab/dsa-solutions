@@ -21,4 +21,12 @@ public:
       child[pos] = new Trie();
     child[pos]->insert(s, idx + 1);
   }
+  bool word_exists(string s, int idx = 0) {
+    if (idx == s.length())
+      return is_leaf;
+    int pos = s[idx] - 'a';
+    if (!child[pos])
+      return false;
+    return child[pos]->word_exists(s, idx + 1);
+  }
 };
