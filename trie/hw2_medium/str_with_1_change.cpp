@@ -52,9 +52,7 @@ public:
     }
   }
 
-  bool exists_with_single_change(string &s, const vector<string>& dict) {
-    for (string s: dict)
-      insert(s);
+  bool exists_with_single_change(string &s) {
     if (search(s))
       return false;
     for (int i = 0; i < s.length(); ++i) {
@@ -72,6 +70,25 @@ public:
     }
     return false;
   }
+
+  bool exists_with_single_change_efficient(string &s, int count = 1, int idx = 0) {
+    if (idx == s.length())
+      return !count;
+    
+    int pos = s[idx] - 'a';
+    if (child[pos])
+      child[pos]->exists_with_single_change_efficient(s, count, idx + 1);
+    
+    for (int i = 0; i < 26; ++i) {
+      if (child[i]) {
+        if (i != s[idx] - 'a')
+          child[i]->exists_with_single_change_efficient(s, count - 1, idx + 1);
+        else
+          child[i]->exists_with_single_change_efficient(s, count, idx + 1);
+      }
+    }
+    return !count;
+  }
 };
 
 void print_trie(const vector<string>& res) {
@@ -83,7 +100,9 @@ void print_trie(const vector<string>& res) {
 int main() {
 	Trie root;
   vector<string> vec = { "leetcode" };
-  string s = "lerrcode";
-  cout << root.exists_with_single_change(s, vec) << endl;
+  for (string s: vec)
+    root.insert(s);
+  string s = "leercode";
+  cout << root.exists_with_single_change(s) << endl;
 	return 0;
 }
