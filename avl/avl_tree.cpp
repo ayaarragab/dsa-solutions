@@ -2,8 +2,7 @@
 using namespace std;
 
 class AvlTree {
-  class TreeNode {
-  public:
+  struct TreeNode {
     TreeNode *left{};
     TreeNode *right{};
     int val{};
