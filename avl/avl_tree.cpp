@@ -28,7 +28,7 @@ class AvlTree {
 public:
   TreeNode *root;
 
-  TreeNode* left_rotation(TreeNode *P) {
+  TreeNode* left_rotation(TreeNode* P) {
     TreeNode* Q = P->right;
     P->right = Q->left;
     Q->left = P;
@@ -37,7 +37,7 @@ public:
     return Q;
   }
 
-  TreeNode* right_rotation(TreeNode *Q) {
+  TreeNode* right_rotation(TreeNode* Q) {
     TreeNode* P = Q->left;
     Q->left = P->right;
     P->right = Q;
@@ -46,7 +46,18 @@ public:
     return P;
   }
 
-  void balance(TreeNode *root) {};
+  TreeNode* balance(TreeNode* root) {
+    if (root->get_BF() == 2) {
+      if (root->left->get_BF() == -1)
+        root->left = left_rotation(root->left);
+      root = right_rotation(root);
+    } else if (root->get_BF() == -2) {
+      if (root->right->get_BF() == 1)
+        root->right = right_rotation(root->right);
+      root = left_rotation(root);
+    }
+    return root;
+  };
 
   TreeNode *insert(TreeNode *root, int val) {
     if (!root)
@@ -57,8 +68,9 @@ public:
 
     if (val < root->val)
       root->left = insert(root->left, val);
-
-    return root;
+    
+    root->update_height();
+    return balance(root);
   }
   
 };
