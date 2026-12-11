@@ -51,6 +51,7 @@ class AvlTree {
     root->update_height();
     return balance(root);
   }
+
   pair<bool, int> _lower_bound(TreeNode *root, int target) {
     if (!root)
       return {false, -1};
@@ -64,6 +65,21 @@ class AvlTree {
       return {true, root->val};
 
     return _lower_bound(root->right, target);
+  }
+
+  pair<bool, int> _upper_bound(TreeNode *root, int target) {
+    if (!root)
+      return {false, -1};
+
+    pair<bool, int> l_search = _upper_bound(root->left, target);
+
+    if (l_search.first)
+      return l_search;
+
+    if (root->val > target)
+      return {true, root->val};
+
+    return _upper_bound(root->right, target);
   }
 
 public:
@@ -113,7 +129,10 @@ public:
   }
 
   pair<bool, int> lower_bound(int target) { return _lower_bound(root, target); }
+  pair<bool, int> upper_bound(int target) { return _upper_bound(root, target); }
 };
+
+
 
 int main() {
   AvlTree tree;
@@ -128,7 +147,7 @@ int main() {
   cout << "preorder: ";
   tree.print_preorder();
 
-  int lower_b = tree.lower_bound(75).second;
+  int upper_b = tree.upper_bound(15).second;
 
-  cout << lower_b << endl;
+  cout << upper_b << endl;
 }
