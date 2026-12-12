@@ -56,6 +56,9 @@ class AvlTree {
     if (!root)
       return {false, -1};
 
+    if (root->val == target)
+      return {true, root->val};
+
     pair<bool, int> l_search = _lower_bound(root->left, target);
 
     if (l_search.first)
@@ -147,7 +150,7 @@ int main() {
   cout << "preorder: ";
   tree.print_preorder();
 
-  int upper_b = tree.upper_bound(15).second;
+  int upper_b = tree.lower_bound(15).second;
 
   cout << upper_b << endl;
 }
