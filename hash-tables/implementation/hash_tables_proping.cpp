@@ -73,6 +73,14 @@ public:
 
   bool remove(PhoneEntry phone) {
     int hash_index = phone.hash() % table_size;
+    for (int i = 0; i < table_size; ++i) {
+      if (table[hash_index]->name == phone.name) {
+        delete table[hash_index];
+        table[hash_index] = deleted;
+        return true;
+      }
+      hash_index = ((hash_index + 1) % table_size);
+    }
     return false;
   }
 
@@ -80,7 +88,7 @@ public:
     vector<vector<string>> hashes_sep;
     hashes_sep.resize(table_size);
     for (int i = 0; i < table_size; ++i) {
-      if (table[i]) {
+      if (table[i] && table[i] != deleted) {
         int hash_index = table[i]->hash() % table_size;
         hashes_sep[hash_index].push_back(table[i]->name);
       }
