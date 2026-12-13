@@ -12,7 +12,7 @@ int hash_string(string str, int n) {
     else if (islower(str[i]))
       sum += ((sum * 26) + (str[i] - 'a')) % nn;
     else if (isdigit(str[i]))
-      sum += ((sum * 26) + (str[i] - '1')) % nn;
+      sum += ((sum * 26) + (str[i] - '0')) % nn;
   }
   return (int)sum;
 }
