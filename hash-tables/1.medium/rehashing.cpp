@@ -37,7 +37,7 @@ private:
   int table_size { 10 };
   vector<vector<PhoneEntry>> table;
   int num_of_items{};
-  int _calculate_LF() { return float(num_of_items) / table_size; }
+  float _calculate_LF() { return float(num_of_items) / table_size; }
 
 public:
   PhoneHashTable(int table_size = 10)
@@ -52,9 +52,10 @@ public:
 
     for (int i = 0; i < table_size; ++i) {
       if (!table[i].empty()) {
-        int new_hash_index = hash_string(table[i][0].name, new_size) % new_size;
-        for (int j = 0; j < table[i].size(); ++j)
+        for (int j = 0; j < table[i].size(); ++j) {
+          int new_hash_index = hash_string(table[i][j].name, new_size) % new_size;
           new_table[new_hash_index].push_back(table[i][j]);
+        }
       }
     }
     table = new_table;
@@ -93,6 +94,7 @@ public:
         swap(table[hash_index][i], table[hash_index].back());
         table[hash_index].pop_back();
         return true;
+       --num_of_items;
       }
     }
     return false;
