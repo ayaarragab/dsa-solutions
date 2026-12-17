@@ -6,7 +6,7 @@ using namespace std;
 //{ 9, 2, 10, 0, 5, 3, 90, 85 };
 
 /**
- * O(n^2), not adaptive, not online, not dtable
+ * O(n^2), not adaptive, not online, not stable
  */
 
 int get_min_idx(const vector<int>& nums, int start) {
