@@ -2,4 +2,6 @@
 1. remove_expressions_parentheses | stack (Medium) | in stack folder
 2. Write code for heap sort
 3. 745. Prefix and Suffix Search (Trie) - the symbol solution
-4. Annagrams problem in Hash Tables (the frequency count solution)
+
+=> Algorithms
+1. Second implementation for Count Sort (Prefix Sum)
