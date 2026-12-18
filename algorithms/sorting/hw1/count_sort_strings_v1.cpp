@@ -6,7 +6,7 @@ using namespace std;
 //{ 9, 2, 10, 0, 5, 3, 90, 85 };
 
 /**
- * O(n + max), not adaptive, not online, not stable
+ * O(n + 26) = O(n), not adaptive, not online, stable
  */
 
 void count_sort(vector<string>& strs) {
