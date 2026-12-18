@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+//{ 9, 2, 10, 0, 5, 3, 90, 85 };
+
+/**
+ * O(n + max), not adaptive, not online, not stable
+ */
+
+void count_sort(vector<string>& strs) {
+  vector<vector<string>> freq(26);
+  for (int i = 0; i < (int)strs.size(); i++)
+    freq[strs[i][0] - 'a'].push_back(strs[i]);
+  
+  int j = 0;
+  for (int i = 0; i < 26; i++)
+  {
+    for (int k = 0; k < (int)freq[i].size(); k++, j++)
+      strs[j] = freq[i][k];
+  }
+}
+
+void print(const vector<string>& strs) {
+  for (const string &s : strs)
+    cout << s << ", ";
+  cout << endl;
+}
+
+int main() {
+  vector<string> strs = { "ziad", "belal", "adam", "baheir", "ali" };
+  count_sort(strs);
+  print(strs);
+  return 0;
+}
