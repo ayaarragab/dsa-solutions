@@ -3,7 +3,7 @@
 #include <algorithm>
 
 using namespace std;
-//{ 9, 2, 10, 0, 5, 3, 90, 85 };
+// { "ziad", "belal", "adam", "baheir", "ali" }
 
 /**
  * O(n + 26) = O(n), not adaptive, not online, stable
