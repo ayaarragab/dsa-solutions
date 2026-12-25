@@ -4,37 +4,43 @@
 #include <unordered_map>
 using namespace std;
 
-int monotonic(vector<int> &nums, int divisor)
+bool possible(vector<int> &bloomDay, int m, int k, int days)
 {
-  int sum = 0;
-  for (int i = 0; i < nums.size(); ++i)
-    sum += ((nums[i] + divisor - 1) / divisor);
-  return sum;
+  int bouquets = 0, flowers = 0;
+  int cnt = 0;
+  for (int i = 0; i < (int)bloomDay.size() && cnt <= days; ++i)
+  {
+    if (days >= bloomDay[i])
+    {
+      ++flowers;
+      if (flowers >= k)
+        ++bouquets, flowers = 0;
+      if (bouquets == m)
+        return true;
+      if (bloomDay[i] > 1)
+        ++cnt;
+      
+    } else  
+      flowers = 0;
+  }
+  return false;
 }
-bool predicate(int sum, int threshold)
+int minDays(vector<int> &bloomDay, int m, int k)
 {
-  return sum <= threshold;
-}
-int smallestDivisor(vector<int> &nums, int threshold)
-{
-  int end = *max_element(nums.begin(), nums.end());
-  
-  int start = 1, mid, divisor = end;
+  int start = 1, end = *max_element(bloomDay.begin(), bloomDay.end()), days = -1;
   while (start <= end)
   {
-    mid = start + (end - start) / 2;
-    if (predicate(monotonic(nums, mid), threshold))
-      end = mid - 1, divisor = mid;
+    int mid = start + (end - start) / 2;
+    if (possible(bloomDay, m, k, mid))
+      end = mid - 1, days = mid;
     else
       start = mid + 1;
   }
-  return divisor;
+  return days;
 }
 
-
-
-int main() {
-  vector<int> nums = { 44,22,33,11,1 };
-  cout << smallestDivisor(nums, 6) << endl;
-  return 0;
+int main()
+{
+  vector<int> nums = {1,1,1,1};
+  cout << minDays(nums, 3, 1) << endl;
 }
