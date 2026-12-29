@@ -1,7 +1,10 @@
-=> Data Structures
-1. remove_expressions_parentheses | stack (Medium) | in stack folder
-2. Write code for heap sort
-3. 745. Prefix and Suffix Search (Trie) - the symbol solution
+=> Data Structures  
+  [1]: Stack
+    1. remove_expressions_parentheses | stack (Medium) | in stack folder
+  [2]: Heap
+    2. Write code for heap sort
+  [3]: Trie
+    3. 745. Prefix and Suffix Search (Trie) - the symbol solution
 
 => Algorithms
   [1]: Sorting
