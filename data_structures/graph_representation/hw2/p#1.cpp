@@ -9,6 +9,8 @@ struct edge {
   int cost;
 
   bool operator < (const edge &e) const {
+    if (city != e.city)
+      return city < e.city;  
     return cost < e.cost;
   }
   edge(string city, int cost): city(city), cost(cost) {}
@@ -32,6 +34,7 @@ void print_list(Graph &g) {
 
 int main() {
   Graph g;
+  add_directed_edge(g, "Cairo", "Berlin", 12000);
   add_directed_edge(g, "Cairo", "California", 12000);
   add_directed_edge(g, "Cairo", "California", 1000);
   add_directed_edge(g, "Cairo", "San Francisco", 2000);
